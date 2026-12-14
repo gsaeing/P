@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Multi-Agentes Empresariales - PSAEING v5</title>
+    <style>
+        :root {
+            --primary: #1f4e79;
+            --secondary: #2c5f8a;
+            --accent: #e87d35;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --error: #e74c3c;
+            --light-bg: #f8f9fa;
+            --medium-bg: #e9ecef;
+            --text-dark: #343a40;
+            --text-light: #636e72;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .header-title i {
+            font-size: 2rem;
+        }
+        
+        .header-status {
+            background: var(--success);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Main container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Tiles/ Cards */
+        .tile {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .tile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--medium-bg);
+        }
+        
+        .tile-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .tile-header .status {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-active { background: #d5f5e3; color: var(--success); }
+        .status-warning { background: #fff8e1; color: var(--warning); }
+        .status-critical { background: #fdf2f2; color: var(--error); }
+        
+        /* Metrics grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .metric-tile {
+            background: var(--medium-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* Gauges */
+        .gauge-container {
+            margin: 1rem 0;
+        }
+        
+        .gauge {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--medium-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-label {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 0.8rem 0;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .tab.active, .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--medium-bg);
+        }
+        
+        .data-table th {
+            background: var(--medium-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .data-table tr:hover td {
+            background: #f0f4f8;
+        }
+        
+        .priority-critical { color: var(--error); font-weight: bold; }
+        .priority-high { color: var(--accent); font-weight: bold; }
+        .priority-medium { color: var(--warning); }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-critical { background: #fdf2f2; color: var(--error); }
+        .badge-high { background: #fff8e1; color: var(--warning); }
+        .badge-medium { background: #d5f5e3; color: var(--success); }
+        .badge-low { background: #ebf5ff; color: #2c3e50; }
+        
+        /* Sidebar/navegation */
+        .nav-link {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0.3rem 0;
+            transition: background 0.2s;
+        }
+        
+        .nav-link.active, .nav-link:hover {
+            background: var(--medium-bg);
+            color: var(--primary);
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tile {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <i class="fas fa-shield-alt"></i>
+                <span>Dashboard Multi-Agente Empresarial</span>
+            </div>
+            <div class="header-status" id="system-status">Sistema Activo</div>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <!-- Dashboard Tiles -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>📊 Cobertura de Departamentos</h3>
+                <span class="status status-active" id="dept-coverage">100%</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-tile">
+                    <div class="metric-value" id="total-agents">0</div>
+                    <div class="metric-label">Agentes Totales</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id "dept-coverage-percent">100</div>
+                    <div class="metric-label">% Cobertura</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="budget">$1,000,000</div>
+                    <div class="metric-label">Presupuesto</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tile">
+            <div class="tile-header">
+                <h3>🎯 PSAEING v5 Módulos</h3>
+                <span class="status status-active" id="psaeing-status">Cargando...</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-tile">
+                    <div class="metric-value" id="modules-identified">0</div>
+                    <div class="metric-label">Módulos Identificados</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="coverage-percent">0</div>
+                    <div class="metric-label">Cobertura %</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="gap-percent">0</div>
+                    <div class="metric-label">Gaps %</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tile">
+            <div class="tile-header">
+                <h3>⚠️ Prioridades Críticas</h3>
+            </div>
+            <div id="critical-recs" class="metrics-grid">
+                <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando recomendaciones...</p>
+            </div>
+        </div>
+        
+        <div class="tile">
+            <div class="tile-header">
+                <h3>📈 Alineación Departamental</h3>
+            </div>
+            <table class="data-table" id="dept-table">
+                <thead>
+                    <tr>
+                        <th>Departamento</th>
+                        <th>Módulo</th>
+                        <th>Estado</th>
+                        <th>Impacto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4" style="color: var(--text-light);">Cargando datos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="tile">
+            <div class="tile-header">
+                <h3>💡 Recomendaciones Consejo</h3>
+            </div>
+            <div id="board-recs" style="max-height: 300px; overflow-y: auto;">
+                <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando recomendaciones para el consejo...</p>
+            </div>
+        </div>
+        
+        <div class="tile">
+            <div class="tile-header">
+                <h3>📋 Business Lines SAEING</h3>
+            </div>
+            <div id="saeing-bl" style="max-height: 200px; overflow-y: auto;">
+                <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando líneas de negocio...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/min/fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/min/brands.min.css">
+    
+    <script>
+        // Dashboard Data - Integrado con los datos del sistema multi-agente
+        const dashboardData = {
+            departments: {
+                "executive": { name: "Executive Leadership", status: "active", agents: 1, critical: true },
+                "operations": { name: "Operations Management", status: "active", agents: 2, critical: true },
+                "analysis": { name: "Data Analysis", status: "active", agents: 1, critical: false },
+                "coordination": { name: "Task Coordination", status: "active", agents: 1, critical: true }
+            },
+            psaeingModules: {
+                "CRM": { name: "Customer Relationship Management", status: "identified", critical: true },
+                "MIP": { name: "Manejo Integrado de Plagas", status: "active", critical: true },
+                "Dashboard Visual": { name: "Visual Dashboard", status: "gap", critical: true },
+                "Ventas Mostrador TPV": { name: "POS Sales", status: "gap", critical: true },
+                "Caja Menor": { name: "Cash Management", status: "active", critical: false },
+                "Costeo e Inventarios": { name: "Costing & Inventory", status: "gap", critical: true },
+                "DIAN": { name: "DIAN Compliance", status: "gap", critical: true },
+                "Nómina PILA": { name: "Payroll PILA", status: "active", critical: false },
+                "Analítica Financiera": { name: "Financial Analytics", status: "gap", critical: true },
+                "HSEQ": { name: "HSEQ", status: "gap", critical: true }
+            },
+            criticalRecommendations: [
+                { area: "Dashboard Visual", action: "Implementar dashboard en tiempo real con KPIs", impact: "Crítico", effort: "Alto" },
+                { area: "Costeo e Inventarios", action: "Implementar sistema de costeo e inventario en tiempo real", impact: "Crítico", effort: "Alto" },
+                { area: "DIAN", action: "Automatizar reporte y cumplimiento tributario DIAN", impact: "Crítico", effort: "Medio" },
+                { area: "Analítica Financiera", action: "Implementar modelado financiero predictivo", impact: "Crítico", effort: "Alto" },
+                { area: "HSEQ", action: "Integrar métricas HSEQ al dashboard ejecutivo", impact: "Alto", effort: "Medio" }
+            ],
+            highRecommendations: [
+                { area: "CRM", action: "Implementar segmentación de clientes y engagement personalizado", impact: "Alto", effort: "Medio" },
+                { area: "MIP", action: "Integrar protocolos preventivos de control de plagas", impact: "Alto", effort: "Medio" },
+                { area: "Ventas TPV", action: "Integrar TPV con inventario y CRM para vista unificada", impact: "Alto", effort: "Medio" },
+                { area: "HSEQ", action: "Integrar métricas HSEQ al dashboard de operaciones", impact: "Alto", effort: "Medio" }
+            ],
+            departmentAlignment: {
+                "CRM": "Departamento Ventas/Marketing",
+                "MIP": "Departamento Operations/Environment",
+                "Dashboard Visual": "Ejecutivo/Management",
+                "Ventas Mostrador TPV": "Departamento Ventas",
+                "Caja Menor": "Departamento Finance",
+                "Costeo e Inventarios": "Operations/Finance Department",
+                "DIAN": "Legal/Compliance Department",
+                "Nómina PILA": "Recursos Humanos",
+                "Analítica Financiera": "Departamento Finance",
+                "HSEQ": "HSEQ/Health & Safety Department"
+            },
+            saeingBusinessLines: [
+                { name: "Concesión Integral - Vertimiento Cero", department: "Operations", key: ["PTAR BOT", "recirculación 80%", "sustancias biodegradables"] },
+                { name: "Licencias y Permisos", department: "Compliance", key: ["Licencia RAEE", "PGIRASA", "Desintegración VFVU"] },
+                { name: "Auditorías Ambientales y SST", department: "Compliance", key: ["Auditoría ambiental", "SG-SST"] },
+                { name: "Energías Alternativas", department: "Operations", key: ["Auditoría energética", "Eficiencia energética"] },
+                { name: "SAEING Hogar IoT", department: "Technology", key: ["Monitoreo remoto", "Control IoT"] }
+            ]
+        };
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initDashboard();
+        });
+        
+        function initDashboard() {
+            renderDepartmentCoverage();
+            renderPSAEINGModules();
+            renderCriticalRecommendations();
+            renderDepartmentTable();
+            renderBoardRecommendations();
+            renderSAEINGBusinessLines();
+            updateSystemStatus();
+        }
+        
+        function renderDepartmentCoverage() {
+            const deptData = dashboardData.departments;
+            let activeCount = 0;
+            let totalCount = Object.keys(deptData).length;
+            
+            for (const [key, dept] of Object.entries(deptData)) {
+                if (dept.status === 'active') activeCount++;
+            }
+            
+            const percent = Math.round((activeCount / totalCount) * 100);
+            document.getElementById('dept-coverage').textContent = percent + '%';
+            
+            // Animate the metric
+            const metricTile = document.querySelector('.metric-tile:nth-child(2)');
+            const valueEl = metricTile.querySelector('.metric-value');
+            valueEl.innerText = percent;
+            
+            // Color based on percentage
+            if (percent >= 80) {
+                valueEl.style.color = 'var(--success)';
+            } else if (percent >= 50) {
+                valueEl.style.color = 'var(--warning)';
+            } else {
+                valueEl.style.color = 'var(--error)';
+            }
+        }
+        
+        function renderPSAEINGModules() {
+            const modules = dashboardData.psaeingModules;
+            let identified = 0, active = 0, criticalGaps = 0;
+            
+            const container = document.getElementById('psaeing-status');
+            
+            for (const [key, mod] of Object.entries(modules)) {
+                if (mod.status === 'active') active++;
+                if (mod.status === 'identified') identified++;
+                if (mod.critical && mod.status === 'gap') criticalGaps++;
+            }
+            
+            document.getElementById('modules-identified').innerText = Object.keys(modules).length;
+            document.getElementById('coverage-percent').innerText = Math.round((Object.keys(modules).length > 0 ? Object.values(modules).filter(m => m.status !== 'gap').length / Object.values(modules).length : 0) * 100);
+            document.getElementById('gap-percent').innerText = Math.round(criticalGaps / Object.keys(modules).length * 100);
+            
+            // Update status text
+            container.innerText = `Módulos: ${Object.keys(modules).length} identificados, ${active} activos`;
+        }
+        
+        function renderCriticalRecommendations() {
+            const recsContainer = document.getElementById('critical-recs');
+            
+            // Critical
+            let html = '';
+            dashboardData.criticalRecommendations.forEach((rec, i) => {
+                html += `
+                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--error);">
+                        <div style="font-weight: 600; color: var(--error); font-size: 0.9rem;">${rec.area}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem;">${rec.action}</div>
+                        <div style="margin-top: 0.3rem;">
+                            <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.3rem;">${rec.impact}</span>
+                            <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">${rec.effort}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // High
+            dashboardData.highRecommendations.forEach((rec) => {
+                html += `
+                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--accent);">
+                        <div style="font-weight: 600; color: var(--accent); font-size: 0.9rem;">${rec.area}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem;">${rec.action}</div>
+                        <div style="margin-top: 0.3rem;">
+                            <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.3rem;">${rec.impact}</span>
+                            <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">${rec.effort}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            recsContainer.innerHTML = html || '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">Sin recomendaciones críticas</p>';
+        }
+        
+        function renderDepartmentTable() {
+            const tableBody = document.querySelector('#dept-table tbody');
+            const alignment = dashboardData.departmentAlignment;
+            const modules = dashboardData.psaeingModules;
+            
+            let html = '';
+            for (const [module, department] of Object.entries(alignment)) {
+                const modData = modules[module];
+                const status = modData ? (modData.status === 'active' ? 'Activo' : 'Gap') : 'No identificado';
+                const impact = modData && modData.critical ? 'Crítico' : 'Mediano';
+                
+                html += `<tr>
+                    <td>${department}</td>
+                    <td>${module}</td>
+                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${status === 'Activo' ? '#d5f5e3' : '#fdf2f2'}; color: ${status === 'Activo' ? 'var(--success)' : 'var(--error)'}; font-size: 0.75rem;">${status}</span></td>
+                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${impact === 'Crítico' ? '#fee2e2' : '#e2e8f0'}; color: ${impact === 'Crítico' ? 'var(--error)' : var(--text-light)}; font-size: 0.75rem;">${impact}</span></td>
+                </tr>`;
+            }
+            
+            tableBody.innerHTML = html || '<tr><td colspan="4" style="color: var(--text-light);">No hay datos disponibles</td></tr>';
+        }
+        
+        function renderBoardRecommendations() {
+            const recsContainer = document.getElementById('board-recs');
+            
+            let html = '';
+            
+            // Critical recommendations
+            dashboardData.criticalRecommendations.forEach((rec, i) => {
+                html += `
+                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--error); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--error); font-size: 0.9rem;">${rec.area}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">${rec.action}</div>
+                        </div>
+                        <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">CRÍTICO</span>
+                    </div>
+                `;
+            });
+            
+            // High recommendations
+            dashboardData.highRecommendations.forEach((rec) => {
+                html += `
+                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--accent); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--accent); font-size: 0.9rem;">${rec.area}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">${rec.action}</div>
+                        </div>
+                        <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">ALTO</span>
+                    </div>
+                `;
+            });
+            
+            if (dashboardData.criticalRecommendations.length === 0 && dashboardData.highRecommendations.length === 0) {
+                html = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay recomendaciones pendientes</p>';
+            }
+            
+            recsContainer.innerHTML = html;
+        }
+        
+        function renderSAEINGBusinessLines() {
+            const container = document.getElementById('saeing-bl');
+            let html = '';
+            
+            dashboardData.saeingBusinessLines.forEach((bl, i) => {
+                html += `
+                    <div style="background: #f8f9fa; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 3px solid var(--primary);">
+                        <div style="font-weight: 600; color: var(--primary); font-size: 0.9rem;">${bl.name}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem;">${bl.department}</div>
+                        <div style="font-size: 0.7rem; color: var(--text-light); margin-top: 0.3rem;">
+                            <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.2rem;"></i>
+                            ${bl.key.join(', ')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (dashboardData.saeingBusinessLines.length === 0) {
+                html = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay business lines configuradas</p>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function updateSystemStatus() {
+            const statusEl = document.getElementById('system-status');
+            // Simulate system health check
+            setTimeout(() => {
+                statusEl.innerHTML = '<i class="fas fa-circle-check"></i> Sistema Operativo Normal';
+                statusEl.style.background = 'var(--success)';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
