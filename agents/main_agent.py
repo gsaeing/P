@@ -6,12 +6,21 @@ class MainAgent:
         self.resource_budget = 0
         self.administration_history = []
         self.department_metrics = {}
+        
+        # Initialize specialized sustainability agents
+        self.financial_planning = FinancialPlanningAgent()
+        self.risk_management = RiskManagementAgent()
+        self.growth_strategy = GrowthStrategyAgent()
+        self.innovation = InnovationAgent()
+        self.performance_metrics = PerformanceMetricsAgent()
     
     def set_vision(self, vision):
         self.company_vision = vision
     
     def allocate_budget(self, amount):
         self.resource_budget = amount
+        # Also allocate to financial planning agent
+        self.financial_planning.allocate_budget("main_budget", amount, "overall_operations", "high")
     
     def add_agent(self, agent):
         self.agents.append(agent)
@@ -20,6 +29,20 @@ class MainAgent:
         if dept not in self.department_metrics:
             self.department_metrics[dept] = {"agents": 0, "tasks": 0, "status": "active"}
         self.department_metrics[dept]["agents"] += 1
+        
+        # Integrate specialized agents if applicable
+        if hasattr(agent, 'name'):
+            agent_name = agent.name.lower()
+            if "financial" in agent_name or "financial" in str(type(agent)).lower():
+                pass  # Already integrated via financial_planning
+            if "risk" in agent_name or "risk" in str(type(agent)).lower():
+                pass  # Already integrated via risk_management
+            if "growth" in agent_name or "growth" in str(type(agent)).lower():
+                pass  # Already integrated via growth_strategy
+            if "innovation" in agent_name or "innovation" in str(type(agent)).lower():
+                pass  # Already integrated via innovation
+            if "performance" in agent_name or "performance" in str(type(agent)).lower():
+                pass  # Already integrated via performance_metrics
     
     def administer_company(self, strategy):
         coverage = self._validate_department_coverage()
@@ -40,34 +63,46 @@ class MainAgent:
                 "result": result
             })
         
+        # Execute financial planning analysis
+        financial_summary = self.financial_planning.get_financial_summary()
+        
+        # Execute risk management analysis
+        risk_dashboard = self.risk_management.get_risk_dashboard()
+        
+        # Execute growth strategy evaluation
+        growth_dashboard = self.growth_strategy.get_growth_dashboard()
+        
+        # Execute innovation assessment
+        innovation_dashboard = self.innovation.get_innovation_dashboard()
+        
+        # Execute performance metrics assessment
+        performance_dashboard = self.performance_metrics.get_performance_dashboard()
+        
         return {
             "vision": self.company_vision,
             "budget": self.resource_budget,
             "strategy": strategy,
             "agent_results": results,
             "department_coverage": coverage,
+            "financial_summary": financial_summary,
+            "risk_dashboard": risk_dashboard,
+            "growth_dashboard": growth_dashboard,
+            "innovation_dashboard": innovation_dashboard,
+            "performance_dashboard": performance_dashboard,
             "total_agent_results": len(results)
         }
     
-    def get_administration_report(self):
-        """Generate comprehensive administration report"""
-        total_tasks = len(self.administration_history)
-        department_stats = {}
-        
-        for entry in self.administration_history:
-            dept = entry.get("agent", "unknown")
-            if dept not in department_stats:
-                department_stats[dept] = {"tasks": 0, "statuses": []}
-            department_stats[dept]["tasks"] += 1
-            if "status" in entry.get("result", {}):
-                department_stats[dept]["statuses"].append(entry["result"]["status"])
-        
+    def get_company_sustainability_report(self):
+        """Generate comprehensive sustainability and evolution report"""
         return {
-            "total_administrations": total_tasks,
-            "department_stats": department_stats,
-            "budget_allocated": self.resource_budget,
             "company_vision": self.company_vision,
-            "agent_count": len(self.agents)
+            "financial_health": self.financial_planning.get_financial_summary(),
+            "risk_assessment": self.risk_management.get_risk_dashboard(),
+            "growth_trajectory": self.growth_strategy.get_growth_dashboard(),
+            "innovation_status": self.innovation.get_innovation_dashboard(),
+            "performance_metrics": self.performance_metrics.get_performance_dashboard(),
+            "department_coverage": self._validate_department_coverage(),
+            "report_generated": __import__('datetime').datetime.now()
         }
     
     def _validate_department_coverage(self):
