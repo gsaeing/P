@@ -1,6 +1,7 @@
 from agents.main_agent import MainAgent
 from agents.enterprise_agent import EnterpriseAgent
 from agents.colombia_market_agent import ColombiaMarketAgent
+from agents.saeing_business_lines import SaeingBusinessLineAgent, SAEING_BUSINESS_LINES
 from utils.config_loader import ConfigLoader
 
 def main():
@@ -18,8 +19,17 @@ def main():
         ColombiaMarketAgent()
     ]
     
-    for agent in agents:
-        main_agent.add_agent(agent)
+    # Add SAEING business line agents
+    for bl_key, bl_config in SAEING_BUSINESS_LINES.items():
+        saeing_agent = SaeingBusinessLineAgent(
+            name=bl_config["name"],
+            specialization=bl_config["specialization"],
+            department=bl_config["department"],
+            description=bl_config["description"],
+            key_services=bl_config["key_services"]
+        )
+        agents.append(saeing_agent)
+        main_agent.add_agent(saeing_agent)
     
     administration_results = main_agent.administer_company(
         "Implement enterprise-wide process optimization"
@@ -30,7 +40,7 @@ def main():
     colombia_agent.analyze_colombia_market("technology")
     
     print("=" * 60)
-    print("ENTERPRISE ADMINISTRATION & COLOMBIA MARKET ANALYSIS")
+    print("ENTERPRISE ADMINISTRATION & COLOMBIA MARKET & SAEING BUSINESS LINES")
     print("=" * 60)
     print(f"\nCompany Vision: {administration_results['vision']}")
     print(f"Initial Budget: ${administration_results['budget']:,}")
@@ -60,6 +70,15 @@ def main():
         print(f"  {sector.upper()}:")
         for key, value in data.items():
             print(f"    {key}: {value}")
+    
+    print(f"\n--- SAEING BUSINESS LINES ANALYSIS ---")
+    print(f"Total business lines: {len(SAEING_BUSINESS_LINES)}")
+    for bl_key, bl_config in SAEING_BUSINESS_LINES.items():
+        dept_status = "OK" if bl_config["department"] in agent_depts else "MISSING"
+        print(f"\n  [{dept_status}] {bl_config['name']}")
+        print(f"    Departamento: {bl_config['department']}")
+        print(f"    Especialización: {bl_config['specialization']}")
+        print(f"    Servicios clave: {', '.join(bl_config['key_services'][:3])}...")
     
     print("\n" + "=" * 60)
     print("ADMINISTRACIÓN EMPRESARIAL COMPLETADA")
