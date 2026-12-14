@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard de Multi-Agentes Empresariales - PSAEING v5</title>
+    <title>PSAEING v5 - Dashboard Multi-Agente Empresarial</title>
+    <meta name="description" content="Sistema multi-agente empresarial y dashboard operativo PSAEING v5 para Soluciones Ambientales e Ingenieriles SAS (NIT 900.334.367-6).">
+    <meta property="og:title" content="PSAEING v5 - Dashboard Multi-Agente Empresarial">
+    <meta property="og:description" content="Sistema multi-agente empresarial y dashboard operativo PSAEING v5 para Soluciones Ambientales e Ingenieriles SAS (NIT 900.334.367-6).">
     <style>
         :root {
             --primary: #1f4e79;
@@ -317,7 +320,7 @@
                     <div class="metric-label">Agentes Totales</div>
                 </div>
                 <div class="metric-tile">
-                    <div class="metric-value" id "dept-coverage-percent">100</div>
+                    <div class="metric-value" id="dept-coverage-percent">100</div>
                     <div class="metric-label">% Cobertura</div>
                 </div>
                 <div class="metric-tile">
@@ -396,12 +399,13 @@
     </div>
     
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/min/fontawesome.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/min/brands.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
         // Dashboard Data - Integrado con los datos del sistema multi-agente
-        const dashboardData = {
+        let dashboardData = {
+            totalAgents: 11,
+            budget: 1000000,
             departments: {
                 "executive": { name: "Executive Leadership", status: "active", agents: 1, critical: true },
                 "operations": { name: "Operations Management", status: "active", agents: 2, critical: true },
@@ -455,11 +459,29 @@
         };
         
         // Initialize dashboard
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const response = await fetch('/api/dashboard');
+                if (response.ok) {
+                    const liveData = await response.json();
+                    dashboardData = { ...dashboardData, ...liveData };
+                }
+            } catch (e) {
+                console.warn('Using local dashboard snapshot', e);
+            }
             initDashboard();
         });
         
         function initDashboard() {
+            const totalAgentsEl = document.getElementById('total-agents');
+            if (totalAgentsEl) {
+                const deptAgents = Object.values(dashboardData.departments || {}).reduce((acc, d) => acc + (d.agents || 0), 0);
+                totalAgentsEl.textContent = dashboardData.totalAgents || deptAgents;
+            }
+            const budgetEl = document.getElementById('budget');
+            if (budgetEl && dashboardData.budget) {
+                budgetEl.textContent = '$' + Number(dashboardData.budget).toLocaleString('en-US');
+            }
             renderDepartmentCoverage();
             renderPSAEINGModules();
             renderCriticalRecommendations();
@@ -566,7 +588,7 @@
                     <td>${department}</td>
                     <td>${module}</td>
                     <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${status === 'Activo' ? '#d5f5e3' : '#fdf2f2'}; color: ${status === 'Activo' ? 'var(--success)' : 'var(--error)'}; font-size: 0.75rem;">${status}</span></td>
-                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${impact === 'Crítico' ? '#fee2e2' : '#e2e8f0'}; color: ${impact === 'Crítico' ? 'var(--error)' : var(--text-light)}; font-size: 0.75rem;">${impact}</span></td>
+                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${impact === 'Crítico' ? '#fee2e2' : '#e2e8f0'}; color: ${impact === 'Crítico' ? 'var(--error)' : 'var(--text-light)'}; font-size: 0.75rem;">${impact}</span></td>
                 </tr>`;
             }
             
