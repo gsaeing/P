@@ -9,6 +9,13 @@ def main():
     main_agent.set_vision("Optimize enterprise operations through intelligent agent coordination")
     main_agent.allocate_budget(1000000)
     
+    all_configured_depts = {
+        "executive": "Executive Leadership",
+        "operations": "Operations Management", 
+        "analysis": "Data Analysis",
+        "coordination": "Task Coordination"
+    }
+    
     agents = [
         EnterpriseAgent("DataAgent", "data processing", "analysis"),
         EnterpriseAgent("OperationsAgent", "operational efficiency", "operations"),
@@ -19,14 +26,23 @@ def main():
     for agent in agents:
         main_agent.add_agent(agent)
     
-    strategy = "Implement enterprise-wide process optimization"
-    administration_results = main_agent.administer_company(strategy)
+    administration_results = main_agent.administer_company(
+        "Implement enterprise-wide process optimization"
+    )
     
     print("=" * 60)
     print("ENTERPRISE ADMINISTRATION REPORT")
     print("=" * 60)
     print(f"Company Vision: {administration_results['vision']}")
     print(f"Initial Budget: ${administration_results['budget']:,}")
+    print(f"\nDepartment Coverage Check:")
+    configured = administration_results['configured_departments']
+    agent_depts = administration_results['agent_departments']
+    for dept_name in configured:
+        agent_name = agent_depts.get(dept_name, "NO AGENT ASSIGNED")
+        status = "OK" if agent_name != "NO AGENT ASSIGNED" else "MISSING"
+        print(f"  [{status}] {dept_name}: {configured[dept_name]} -> {agent_name}")
+    
     print(f"\nAgent Coordination Results:")
     for result in administration_results['agent_results']:
         print(f"  - {result['agent']} ({result['department']}): {result['task']} - {result['specialization']}")
