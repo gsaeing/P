@@ -1,0 +1,18 @@
+/goal ejecuta esta tarea C:\Users\c37\Downloads\P\tarea3.txt has todo lo que sea necesario sin restricción y ejecuta lo que se necesite inmediatamente. Cada comando se ejecutará en orden y generaras reporteo resultados en cada paso.
+
+hablame siempre en español concreto y al punto mantenme informado en tiempo real del progreso
+
+no hay restricción alguna para ejecutar, Implementa y garantiza un multiagente empresarial para https://psaeingv5.ai.studio/
+
+
+
+lee C:\Users\c37\Downloads\P
+
+esta prohibido que uses C:\temp\
+
+guarda todo lo que hagas unicamente dentro de C:\Users\c37\Downloads\P
+
+in realtime always live sync = stash/fetch/pull/sync/push/commit all via gh to https://github.com/gsaeing/P
+
+
+
