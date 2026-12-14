@@ -170,7 +170,7 @@ class PSAEINGOperationsAgent:
         
         return self.board_report
     
-    def _align_with_departments():
+    def _align_with_departments(self):
         return {
             "CRM": "Sales/Marketing Department",
             "MIP": "Operations/Environment Department", 
