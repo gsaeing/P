@@ -5,60 +5,81 @@ class SaeingBusinessLineAgent:
         self.department = department
         self.description = description
         self.key_services = key_services
-        self.metrics = {}
+        self.metrics = {
+            "services_offered": len(key_services),
+            "department_coverage": department,
+            "specialization_depth": specialization,
+            "active_projects": 0,
+            "client_satisfaction": 0.0,
+            "revenue_generated": 0.0
+        }
+        self.project_history = []
+        self.status = "ready"
     
     def execute(self, task):
-        return {
+        """Execute a business line task"""
+        self.status = "working"
+        
+        # Determine which services apply to this task
+        applicable_services = [
+            svc for svc in self.key_services 
+            if any(kw in task.lower() for kw in svc.lower().split())
+        ]
+        
+        execution_result = {
             "agent": self.name,
             "business_line": self.name,
             "department": self.department,
             "task": task,
             "specialization": self.specialization,
             "status": "completed",
-            "description": self.description
+            "applicable_services": applicable_services,
+            "services_count": len(applicable_services)
         }
+        
+        # Update metrics
+        self.metrics["active_projects"] += 1
+        self.metrics["services_offered"] = len(self.key_services)
+        
+        # Track task history
+        self.project_history.append({
+            "task": task,
+            "result": execution_result,
+            "timestamp": len(self.project_history) + 1
+        })
+        
+        # Cap active projects at reasonable number
+        if self.metrics["active_projects"] > 50:
+            self.metrics["active_projects"] = 50
+        
+        self.status = "idle" if execution_result["status"] == "completed" else "error"
+        return execution_result
     
-    def report_metrics(self, key, value):
-        if key not in self.metrics:
-            self.metrics[key] = 0
-        self.metrics[key] += value
-        return self.metrics[key]
-
-# SAEING business lines configuration
-SAEING_BUSINESS_LINES = {
-    "vertimiento_cero": {
-        "name": "Concesión Integral - Vertimiento Cero",
-        "specialization": "PTAR BOT model, zero discharge",
-        "department": "operations",
-        "description": "Diseño, construcción y operación de PTAR bajo modelo BOT con inversión cero para el contratante, recirculación ≥ 80% y sustancias biodegradables.",
-        "key_services": ["Diseño PTAR industrial", "Diseño PTAR doméstica", "Plantas potabilizadoras", "Sistemas biodigestión", "Vertimiento cero", "Recirculación 80% agua", "Sustancias biodegradables EPA/INVIMA", "Telemetría y control de procesos", "Reportes ante autoridades ambientales"]
-    },
-    "licencias_permisos": {
-        "name": "Licencias y Permisos",
-        "specialization": "Environmental regulations compliance",
-        "department": "compliance",
-        "description": "Gestión de licencias RAEE, PGIRASA, desintegración vehicular y otros permisos ambientales para operación industrial y comercial.",
-        "key_services": ["Licencia RAEE", "PGIRASA", "Desintegración VFVU", "Permisos ambientales industria", "Permisos comerciales", "Renovación de licencias", "Asesoría regulatoria"]
-    },
-    "auditorias": {
-        "name": "Auditorías Ambientales y SST",
-        "specialization": "Environmental and SST auditing",
-        "department": "compliance",
-        "description": "Auditorías ambientales y de Seguridad y Salud en el Trabajo (SG-SST) para certificación y cumplimiento normativo.",
-        "key_services": ["Auditoría ambiental", "Auditoría SG-SST", "Certificación cumplimiento", "Diagnóstico normativo", "Informe de hallazgos", "Plan de acción correctiva"]
-    },
-    "energias_alternativas": {
-        "name": "Energías Alternativas",
-        "specialization": "Sustainable energy solutions",
-        "department": "operations",
-        "description": "Soluciones energéticas sostenibles para operaciones industriales y comerciales.",
-        "key_services": ["Auditoría energética", "Implementación energías renovables", "Eficiencia energética", "Consultoría sostenibilidad"]
-    },
-    "iot_solutions": {
-        "name": "SAEING Hogar IoT",
-        "specialization": "IoT connectivity and monitoring",
-        "department": "technology",
-        "description": "Soluciones IoT para monitoreo y control remoto de operaciones industriales.",
-        "key_services": ["Monitoreo remoto", "Control de procesos IoT", "Recolección de datos", "Dashboard de operación", "Alertas automáticas", "Integración con plataformas"]
-    }
-}
+    def update_metrics(self, metric_key, value):
+        """Update specific metrics"""
+        if metric_key in self.metrics:
+            self.metrics[metric_key] = round(value, 2) if isinstance(value, float) else value
+        else:
+            self.metrics[metric_key] = value
+        return self.metrics[metric_key]
+    
+    def add_project(self):
+        """Increment project counter"""
+        self.metrics["active_projects"] = min(
+            self.metrics.get("active_projects", 0) + 1, 100
+        )
+        return self.metrics["active_projects"]
+    
+    def get_performance_summary(self):
+        """Get comprehensive performance summary"""
+        return {
+            "agent_name": self.name,
+            "business_line": self.name,
+            "department": self.department,
+            "specialization": self.specialization,
+            "description": self.description[:80] + "..." if len(self.description) > 80 else self.description,
+            "key_services": self.key_services,
+            "metrics": self.metrics,
+            "status": self.status,
+            "project_count": len(self.project_history)
+        }
