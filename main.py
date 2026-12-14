@@ -1,5 +1,6 @@
 from agents.main_agent import MainAgent
 from agents.enterprise_agent import EnterpriseAgent
+from agents.colombia_market_agent import ColombiaMarketAgent
 from utils.config_loader import ConfigLoader
 
 def main():
@@ -9,18 +10,12 @@ def main():
     main_agent.set_vision("Optimize enterprise operations through intelligent agent coordination")
     main_agent.allocate_budget(1000000)
     
-    all_configured_depts = {
-        "executive": "Executive Leadership",
-        "operations": "Operations Management", 
-        "analysis": "Data Analysis",
-        "coordination": "Task Coordination"
-    }
-    
     agents = [
         EnterpriseAgent("DataAgent", "data processing", "analysis"),
         EnterpriseAgent("OperationsAgent", "operational efficiency", "operations"),
         EnterpriseAgent("CoordinationAgent", "task coordination", "coordination"),
-        EnterpriseAgent("PerformanceAgent", "KPI tracking", "executive")
+        EnterpriseAgent("PerformanceAgent", "KPI tracking", "executive"),
+        ColombiaMarketAgent()
     ]
     
     for agent in agents:
@@ -30,11 +25,16 @@ def main():
         "Implement enterprise-wide process optimization"
     )
     
+    # Colombia market analysis
+    colombia_agent = agents[4]
+    colombia_agent.analyze_colombia_market("technology")
+    
     print("=" * 60)
-    print("ENTERPRISE ADMINISTRATION REPORT")
+    print("ENTERPRISE ADMINISTRATION & COLOMBIA MARKET ANALYSIS")
     print("=" * 60)
-    print(f"Company Vision: {administration_results['vision']}")
+    print(f"\nCompany Vision: {administration_results['vision']}")
     print(f"Initial Budget: ${administration_results['budget']:,}")
+    
     print(f"\nDepartment Coverage Check:")
     configured = administration_results['configured_departments']
     agent_depts = administration_results['agent_departments']
@@ -47,11 +47,19 @@ def main():
     for result in administration_results['agent_results']:
         print(f"  - {result['agent']} ({result['department']}): {result['task']} - {result['specialization']}")
     
-    print("\nDepartment Metrics:")
-    for agent in agents:
-        metrics = agent.metrics
-        for key, value in metrics.items():
-            print(f"  {agent.name} - {key}: {value}")
+    print(f"\n--- COLOMBIA MARKET ANALYSIS ---")
+    report = colombia_agent.get_report()
+    print(f"Agent: {report['agent']}")
+    print(f"Sectors Analyzed: {list(report['market_analysis'].keys())}")
+    print(f"\nKey Insights:")
+    for insight in report['key_insights']:
+        print(f"  - {insight}")
+    
+    print(f"\nMarket Details:")
+    for sector, data in report['market_analysis'].items():
+        print(f"  {sector.upper()}:")
+        for key, value in data.items():
+            print(f"    {key}: {value}")
     
     print("\n" + "=" * 60)
     print("ADMINISTRACIÓN EMPRESARIAL COMPLETADA")
