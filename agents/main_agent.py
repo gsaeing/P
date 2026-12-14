@@ -34,17 +34,26 @@ class MainAgent:
             pass
         return departments
     
-    def administer_company(self, strategy):
+    def _validate_department_coverage(self):
         configured_depts = self._get_configured_departments()
         agent_departments = {a.department for a in self.agents}
         
-        missing_departments = set(configured_depts.keys()) - agent_departments
-        if missing_departments:
-            print(f"Advertencia: Departamentos sin agentes cubiertos: {missing_departments}")
+        missing = set(configured_depts.keys()) - agent_departments
+        extra = agent_departments - set(configured_depts.keys())
         
-        extra_agents = agent_departments - set(configured_depts.keys())
-        if extra_agents:
-            print(f"Información: Agentes en departamentos no configurados: {extra_agents}")
+        return {
+            "configured": configured_depts,
+            "agent_mappings": {a.department: a.name for a in self.agents},
+            "missing_departments": missing,
+            "extra_agents": extra,
+            "coverage_ok": len(missing) == 0
+        }
+    
+    def administer_company(self, strategy):
+        coverage = self._validate_department_coverage()
+        
+        if not coverage["coverage_ok"]:
+            print(f"COVERAGE ALERT: Missing departments {coverage['missing_departments']}")
         
         results = []
         for agent in self.agents:
@@ -54,7 +63,7 @@ class MainAgent:
         return {
             "vision": self.company_vision,
             "budget": self.resource_budget,
+            "strategy": strategy,
             "agent_results": results,
-            "configured_departments": configured_depts,
-            "agent_departments": {a.department: a.name for a in self.agents}
+            "department_coverage": coverage
         }
