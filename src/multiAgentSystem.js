@@ -679,6 +679,18 @@ export class PSAEINGOperationsAgent {
     this.module_status = {};
     this.platform_metrics = {};
     this.recommendations = [];
+    this.dashboardModules = {
+      CRM: { name: 'Customer Relationship Management', status: 'identified', critical: true },
+      MIP: { name: 'Manejo Integrado de Plagas', status: 'active', critical: true },
+      'Dashboard Visual': { name: 'Visual Dashboard', status: 'gap', critical: true },
+      'Ventas Mostrador TPV': { name: 'POS Sales', status: 'gap', critical: true },
+      'Caja Menor': { name: 'Cash Management', status: 'active', critical: false },
+      'Costeo e Inventarios': { name: 'Costing & Inventory', status: 'gap', critical: true },
+      DIAN: { name: 'DIAN Compliance', status: 'gap', critical: true },
+      'Nómina PILA': { name: 'Payroll PILA', status: 'active', critical: false },
+      'Analítica Financiera': { name: 'Financial Analytics', status: 'gap', critical: true },
+      HSEQ: { name: 'HSEQ', status: 'gap', critical: true }
+    };
   }
 
   parsePlatformInfo(meta_description) {
@@ -724,19 +736,17 @@ export class PSAEINGOperationsAgent {
     return this.operations_data;
   }
 
+  activateModule(moduleKey) {
+    if (moduleKey && this.dashboardModules[moduleKey]) {
+      this.dashboardModules[moduleKey].status = 'active';
+      this.module_status[moduleKey] = 'active';
+      return this.dashboardModules[moduleKey];
+    }
+    return null;
+  }
+
   getDashboardModules() {
-    return {
-      CRM: { name: 'Customer Relationship Management', status: 'identified', critical: true },
-      MIP: { name: 'Manejo Integrado de Plagas', status: 'active', critical: true },
-      'Dashboard Visual': { name: 'Visual Dashboard', status: 'gap', critical: true },
-      'Ventas Mostrador TPV': { name: 'POS Sales', status: 'gap', critical: true },
-      'Caja Menor': { name: 'Cash Management', status: 'active', critical: false },
-      'Costeo e Inventarios': { name: 'Costing & Inventory', status: 'gap', critical: true },
-      DIAN: { name: 'DIAN Compliance', status: 'gap', critical: true },
-      'Nómina PILA': { name: 'Payroll PILA', status: 'active', critical: false },
-      'Analítica Financiera': { name: 'Financial Analytics', status: 'gap', critical: true },
-      HSEQ: { name: 'HSEQ', status: 'gap', critical: true }
-    };
+    return this.dashboardModules;
   }
 }
 
@@ -799,6 +809,144 @@ export class MainAgent {
     this.growth_strategy = new GrowthStrategyAgent();
     this.innovation = new InnovationAgent();
     this.performance_metrics = new PerformanceMetricsAgent();
+    this.boardRecommendations = [
+      {
+        id: 'REC-001',
+        priority: 'CRÍTICO',
+        area: 'Dashboard Visual',
+        moduleKey: 'Dashboard Visual',
+        action: 'Implementar dashboard en tiempo real con KPIs',
+        impact: 'Crítico',
+        effort: 'Alto',
+        assignedAgentId: 'performancemetricsagent',
+        assignedAgentName: 'PerformanceMetricsAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Tablero ejecutivo en tiempo real conectado a KPIs financieros, operativos y de clientes'
+      },
+      {
+        id: 'REC-002',
+        priority: 'CRÍTICO',
+        area: 'Costeo e Inventarios',
+        moduleKey: 'Costeo e Inventarios',
+        action: 'Implementar sistema de costeo e inventario en tiempo real',
+        impact: 'Crítico',
+        effort: 'Alto',
+        assignedAgentId: 'operationsagent',
+        assignedAgentName: 'OperationsAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Control de stock e insumos con costeo por orden de servicio en tiempo real'
+      },
+      {
+        id: 'REC-003',
+        priority: 'CRÍTICO',
+        area: 'DIAN',
+        moduleKey: 'DIAN',
+        action: 'Automatizar reporte y cumplimiento tributario DIAN',
+        impact: 'Crítico',
+        effort: 'Medio',
+        assignedAgentId: 'riskmanagementagent',
+        assignedAgentName: 'RiskManagementAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Flujo automatizado de reportes y control de cumplimiento tributario DIAN'
+      },
+      {
+        id: 'REC-004',
+        priority: 'CRÍTICO',
+        area: 'Analítica Financiera',
+        moduleKey: 'Analítica Financiera',
+        action: 'Implementar modelado financiero predictivo',
+        impact: 'Crítico',
+        effort: 'Alto',
+        assignedAgentId: 'financialplanningagent',
+        assignedAgentName: 'FinancialPlanningAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Modelo predictivo de ingresos, costos y flujo de caja proyectado a 12 meses'
+      },
+      {
+        id: 'REC-005',
+        priority: 'CRÍTICO',
+        area: 'HSEQ',
+        moduleKey: 'HSEQ',
+        action: 'Integrar métricas HSEQ al dashboard ejecutivo',
+        impact: 'Alto',
+        effort: 'Medio',
+        assignedAgentId: 'auditor-as-ambientales-y-sst',
+        assignedAgentName: 'Auditorías Ambientales y SST',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Indicadores SG-SST, ambiental y calidad integrados al tablero ejecutivo'
+      },
+      {
+        id: 'REC-006',
+        priority: 'ALTO',
+        area: 'CRM',
+        moduleKey: 'CRM',
+        action: 'Implementar segmentación de clientes y engagement personalizado',
+        impact: 'Alto',
+        effort: 'Medio',
+        assignedAgentId: 'saeingwhatsappbot',
+        assignedAgentName: 'SAEINGWhatsAppBot',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Segmentación comercial (Propiedad Horizontal, Industrial, Comercial) activa en CRM y WhatsApp'
+      },
+      {
+        id: 'REC-007',
+        priority: 'ALTO',
+        area: 'MIP',
+        moduleKey: 'MIP',
+        action: 'Integrar protocolos preventivos de control de plagas',
+        impact: 'Alto',
+        effort: 'Medio',
+        assignedAgentId: 'concesi-n-integral-vertimiento-cero',
+        assignedAgentName: 'Concesión Integral - Vertimiento Cero',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Protocolos preventivos MIP digitalizados con sustancias biodegradables EPA/INVIMA'
+      },
+      {
+        id: 'REC-008',
+        priority: 'ALTO',
+        area: 'Ventas TPV',
+        moduleKey: 'Ventas Mostrador TPV',
+        action: 'Integrar TPV con inventario y CRM para vista unificada',
+        impact: 'Alto',
+        effort: 'Medio',
+        assignedAgentId: 'psaeingoperationsagent',
+        assignedAgentName: 'PSAEINGOperationsAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Punto de venta (TPV) sincronizado con inventarios y directorio CRM'
+      },
+      {
+        id: 'REC-009',
+        priority: 'ALTO',
+        area: 'HSEQ',
+        moduleKey: 'HSEQ',
+        action: 'Integrar métricas HSEQ al dashboard de operaciones',
+        impact: 'Alto',
+        effort: 'Medio',
+        assignedAgentId: 'dataagent',
+        assignedAgentName: 'DataAgent',
+        status: 'pending',
+        executedAt: null,
+        executionResult: null,
+        deliverable: 'Panel operativo HSEQ con alertas preventivas y trazabilidad de auditorías'
+      }
+    ];
+    this.boardExecutionLog = [];
   }
 
   setVision(vision) {
@@ -820,7 +968,50 @@ export class MainAgent {
   }
 
   administerCompany(strategy) {
-    const agent_results = this.agents.map((a) => (typeof a.execute === 'function' ? a.execute(strategy) : { agent: a.name, status: 'ready' }));
+    const now = new Date().toISOString();
+    const agent_results = this.agents.map((a) => {
+      const res = typeof a.execute === 'function' ? a.execute(strategy) : { agent: a.name, status: 'ready' };
+      const rt = this._ensureAgentRuntime(a);
+      rt.lastActivity = strategy;
+      rt.lastUpdated = now;
+      rt.executions.unshift({
+        id: `EXE-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        task: strategy,
+        action: `Ejecución coordinada: ${strategy}`,
+        output: res.applicable_services?.length
+          ? `Servicios aplicados: ${res.applicable_services.join(', ')}`
+          : `Tarea completada en departamento ${a.department || 'operations'}`,
+        status: 'completed',
+        timestamp: now
+      });
+      rt.executions = rt.executions.slice(0, 15);
+      return res;
+    });
+
+    // Also record coordinated execution on strategic agents
+    const strategicMap = [
+      { agent: this.financial_planning, action: 'Recálculo presupuestal y flujo de caja', output: `Presupuesto $${this.financial_planning.getFinancialSummary().total_budget_allocated.toLocaleString('en-US')} evaluado` },
+      { agent: this.risk_management, action: 'Reevaluación de matriz de riesgos', output: `${this.risk_management.identified_risks.length} riesgos monitoreados` },
+      { agent: this.growth_strategy, action: 'Actualización de plan de expansión', output: `${this.growth_strategy.expansion_plans.length} planes activos` },
+      { agent: this.innovation, action: 'Revisión de proyectos I+D y servicios', output: `Eficiencia innovación: ${this.innovation.getInnovationDashboard().innovation_efficiency_score}/100` },
+      { agent: this.performance_metrics, action: 'Consolidación de KPIs estratégicos', output: `Puntaje desempeño: ${this.performance_metrics.getPerformanceDashboard().overall_performance_score}/100` }
+    ];
+    for (const item of strategicMap) {
+      const rt = this._ensureAgentRuntime(item.agent);
+      rt.completedTasks += 1;
+      rt.lastActivity = `${item.action}: ${strategy}`;
+      rt.lastUpdated = now;
+      rt.executions.unshift({
+        id: `EXE-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        task: strategy,
+        action: item.action,
+        output: item.output,
+        status: 'completed',
+        timestamp: now
+      });
+      rt.executions = rt.executions.slice(0, 15);
+    }
+
     return {
       vision: this.company_vision,
       budget: this.resource_budget,
@@ -831,7 +1022,746 @@ export class MainAgent {
       growth_dashboard: this.growth_strategy.getGrowthDashboard(),
       innovation_dashboard: this.innovation.getInnovationDashboard(),
       performance_dashboard: this.performance_metrics.getPerformanceDashboard(),
-      total_agent_results: agent_results.length
+      total_agent_results: agent_results.length,
+      agents_snapshot: this.getAgentsMonitoringSnapshot()
+    };
+  }
+
+  executeAgentTask(agentId, task) {
+    const now = new Date().toISOString();
+    const snapshot = this.getAgentsMonitoringSnapshot();
+    const targetEntry = snapshot.agents.find((a) => a.id === agentId || a.name === agentId);
+    if (!targetEntry) return null;
+
+    const allManaged = [
+      ...this.agents,
+      this.financial_planning,
+      this.risk_management,
+      this.growth_strategy,
+      this.innovation,
+      this.performance_metrics
+    ];
+    const agentObj = allManaged.find(
+      (a) => a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === targetEntry.id
+    );
+    if (!agentObj) return null;
+
+    let output = `Tarea "${task}" ejecutada correctamente por ${agentObj.name}`;
+    if (typeof agentObj.execute === 'function') {
+      const execRes = agentObj.execute(task);
+      output = execRes.applicable_services?.length
+        ? `Servicios activados: ${execRes.applicable_services.join(', ')}`
+        : `Ejecución completada en ${execRes.department || 'operaciones'} (${execRes.specialization || 'general'})`;
+    } else if (agentObj === this.financial_planning) {
+      const fin = this.financial_planning.getFinancialSummary();
+      output = `Análisis financiero actualizado: Presupuesto $${fin.total_budget_allocated.toLocaleString('en-US')}, Ingreso proyectado $${fin.total_monthly_revenue_projected.toLocaleString('en-US')}/mes`;
+    } else if (agentObj === this.risk_management) {
+      const r = this.risk_management.getRiskDashboard();
+      output = `Auditoría de riesgos ejecutada: ${r.total_identified_risks} riesgos, ${r.mitigation_plans_active} planes activos`;
+    } else if (agentObj === this.growth_strategy) {
+      const g = this.growth_strategy.getGrowthDashboard();
+      output = `Evaluación de crecimiento completada: ${g.expansion_plans_developed} planes de expansión, potencial $${g.total_potential_revenue.toLocaleString('en-US')}`;
+    } else if (agentObj === this.innovation) {
+      const inn = this.innovation.getInnovationDashboard();
+      output = `Revisión I+D completada: ${inn.rd_projects_active} proyectos activos, eficiencia ${inn.innovation_efficiency_score}/100`;
+    } else if (agentObj === this.performance_metrics) {
+      const perf = this.performance_metrics.getPerformanceDashboard();
+      output = `Evaluación KPI completada: ${perf.total_kpis_tracked} KPIs, puntaje global ${perf.overall_performance_score}/100`;
+    } else if (agentObj instanceof PSAEINGOperationsAgent) {
+      output = `Verificación de 10 módulos PSAEING v5 completada (3 activos, 7 brechas priorizadas)`;
+    } else if (agentObj instanceof WhatsAppBotMarketingAgent) {
+      output = `Campaña y canal WhatsApp (${agentObj.phone_number}) verificado y listo para envío`;
+    }
+
+    const rt = this._ensureAgentRuntime(agentObj);
+    rt.completedTasks += 1;
+    rt.workload = Math.min(95, rt.workload + 8);
+    rt.lastActivity = task;
+    rt.lastUpdated = now;
+    rt.executions.unshift({
+      id: `EXE-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      task,
+      action: `Ejecución directa: ${task}`,
+      output,
+      status: 'completed',
+      timestamp: now
+    });
+    rt.executions = rt.executions.slice(0, 15);
+    agentObj.status = 'working';
+
+    const updatedSnapshot = this.getAgentsMonitoringSnapshot();
+    return {
+      executedAgent: updatedSnapshot.agents.find((a) => a.id === targetEntry.id),
+      snapshot: updatedSnapshot
+    };
+  }
+
+  _ensureAgentRuntime(agent, defaults = {}) {
+    if (!agent._runtime) {
+      agent._runtime = {
+        baseWorkload: defaults.baseWorkload ?? 35,
+        workload: defaults.baseWorkload ?? 35,
+        activeTasks: defaults.activeTasks ?? 1,
+        completedTasks: defaults.completedTasks ?? 4,
+        latencyMs: defaults.latencyMs ?? 120,
+        lastActivity: defaults.lastActivity || 'Monitoreo continuo',
+        executions: defaults.executions ? [...defaults.executions] : [],
+        lastUpdated: new Date().toISOString()
+      };
+    }
+    return agent._runtime;
+  }
+
+  _buildAgentReport(agent, entryMeta) {
+    const now = new Date().toISOString();
+    const dateStr = now.slice(0, 10);
+
+    if (agent === this.financial_planning) {
+      const fin = this.financial_planning.getFinancialSummary();
+      const cf = this.financial_planning.cash_flow_projections || [];
+      const lastMonth = cf[cf.length - 1] || { projected_revenue: 0, projected_expenses: 0, cumulative_cash: 0 };
+      return [
+        {
+          reportId: 'REP-FIN-01',
+          title: 'Informe de Salud Financiera y Flujo de Caja 12M',
+          type: 'Financiero',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `Presupuesto asignado de $${fin.total_budget_allocated.toLocaleString('en-US')} con ingresos mensuales proyectados de $${fin.total_monthly_revenue_projected.toLocaleString('en-US')} y flujo de caja acumulado ${lastMonth.cumulative_cash >= 0 ? 'POSITIVO' : 'NEGATIVO'}.`,
+          metrics: {
+            'Presupuesto Total': `$${fin.total_budget_allocated.toLocaleString('en-US')}`,
+            'Ingreso Mensual Proyectado': `$${fin.total_monthly_revenue_projected.toLocaleString('en-US')}`,
+            'Margen General': `${fin.overall_profit_margin}%`,
+            'Flujo Acumulado Mes 12': `$${Number(lastMonth.cumulative_cash).toLocaleString('en-US')}`
+          },
+          recommendations: [
+            'Mantener 40% del presupuesto en operaciones PTAR y 20% en mantenimiento recurrente.',
+            'Fortalecer contratos de mantenimiento y asesoría para estabilizar ingresos mensuales.',
+            'Monitorear relación ingreso/gasto mensualmente ante inflación proyectada del 1%.'
+          ],
+          textReport: `REPORTE FINANCIERO - SAEING SAS\nFecha: ${dateStr}\nPresupuesto asignado: $${fin.total_budget_allocated.toLocaleString('en-US')}\nIngresos mensuales proyectados: $${fin.total_monthly_revenue_projected.toLocaleString('en-US')}\nStreams de ingresos activos: ${fin.number_of_revenue_streams}\nMargen operativo objetivo/actual: ${fin.overall_profit_margin}%\nProyección flujo de caja (Mes 12): Ingreso $${lastMonth.projected_revenue}, Gasto $${lastMonth.projected_expenses}, Acumulado $${lastMonth.cumulative_cash}`
+        }
+      ];
+    }
+
+    if (agent === this.risk_management) {
+      const rd = this.risk_management.getRiskDashboard();
+      const risks = this.risk_management.identified_risks;
+      return [
+        {
+          reportId: 'REP-RSK-01',
+          title: 'Informe de Matriz de Riesgos y Planes de Mitigación',
+          type: 'Riesgos y Cumplimiento',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `${rd.total_identified_risks} riesgos identificados en Colombia (${rd.critical_risks} críticos, ${rd.high_risks} altos) con ${rd.mitigation_plans_active} planes de mitigación activos a 90 días.`,
+          metrics: {
+            'Riesgos Identificados': rd.total_identified_risks,
+            'Riesgos Críticos': rd.critical_risks,
+            'Planes de Mitigación Activos': rd.mitigation_plans_active,
+            'Jurisdicción': rd.country
+          },
+          recommendations: risks.map((r) => `[${r.severity.toUpperCase()}] ${r.name}: ${r.description}`),
+          textReport: `REPORTE DE GESTIÓN DE RIESGOS (${rd.country})\nFecha: ${dateStr}\nTotal riesgos: ${rd.total_identified_risks}\nCríticos: ${rd.critical_risks} | Altos: ${rd.high_risks}\nPlanes de mitigación activos: ${rd.mitigation_plans_active}\n\nDetalle:\n${risks.map((r) => `- (${r.risk_id}) ${r.name} [${r.severity}]: ${r.description}`).join('\n')}`
+        }
+      ];
+    }
+
+    if (agent === this.growth_strategy) {
+      const gd = this.growth_strategy.getGrowthDashboard();
+      const plan = this.growth_strategy.expansion_plans[0];
+      return [
+        {
+          reportId: 'REP-GRW-01',
+          title: 'Informe de Estrategia de Crecimiento y Expansión Geográfica',
+          type: 'Estrategia y Expansión',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `Plan de expansión en 3 fases desde Bogotá hacia ${plan?.new_markets?.join(', ') || 'Medellín, Cali'} con enfoque en propiedad horizontal e industria.`,
+          metrics: {
+            'Planes de Expansión': gd.expansion_plans_developed,
+            'Entradas a Mercado': gd.market_entries_planned,
+            'Alianzas Evaluadas': gd.partnership_opportunities,
+            'Potencial Ingresos': `$${gd.total_potential_revenue.toLocaleString('en-US')}`
+          },
+          recommendations: [
+            'Priorizar fase 1 en Medellín con socios locales y modelo BOT inversión cero.',
+            'Captar segmento propiedad horizontal con suscripción mensual y campaña digital.',
+            'Integrar proveedor de sensores IoT (ROI esperado 30%).'
+          ],
+          textReport: `REPORTE DE ESTRATEGIA DE CRECIMIENTO\nFecha: ${dateStr}\nMercado foco: ${gd.focus_market}\nCiudades objetivo: ${plan?.new_markets?.join(', ') || 'N/A'}\nPresupuesto expansión: $${(plan?.budget_available || 0).toLocaleString('en-US')}\nPotencial estimado: $${gd.total_potential_revenue.toLocaleString('en-US')}`
+        }
+      ];
+    }
+
+    if (agent === this.innovation) {
+      const id = this.innovation.getInnovationDashboard();
+      return [
+        {
+          reportId: 'REP-INN-01',
+          title: 'Informe de Innovación, Proyectos I+D y Nuevos Servicios',
+          type: 'Innovación y Tecnología',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `${id.rd_projects_active} proyecto(s) I+D activos (PTAR recirculación 90%), ${id.new_services_planned} servicio(s) nuevo(s) en lanzamiento y puntaje de eficiencia ${id.innovation_efficiency_score}/100.`,
+          metrics: {
+            'Proyectos I+D Activos': id.rd_projects_active,
+            'Servicios Nuevos': id.new_services_planned,
+            'Tendencias Monitoreadas': id.technology_trends_monitored,
+            'Eficiencia Innovación': `${id.innovation_efficiency_score}/100`
+          },
+          recommendations: [
+            'Completar hitos de PTAR con 90% de recirculación de agua en 12 meses.',
+            'Escalar servicio Manejo Integral Residencial (punto de equilibrio: 3.8 meses).',
+            'Adoptar sensores IoT ambientales y biodigestión avanzada.'
+          ],
+          textReport: `REPORTE DE INNOVACIÓN Y I+D\nFecha: ${dateStr}\nProyectos I+D activos: ${id.rd_projects_active}\nServicios nuevos: ${id.new_services_planned}\nTendencias tecnológicas monitoreadas: ${id.technology_trends_monitored}\nPuntaje de eficiencia: ${id.innovation_efficiency_score}/100`
+        }
+      ];
+    }
+
+    if (agent === this.performance_metrics) {
+      const pd = this.performance_metrics.getPerformanceDashboard();
+      const kpiLines = Object.entries(this.performance_metrics.kpi_definitions).map(([k, def]) => {
+        const readings = this.performance_metrics.kpi_readings[k] || [];
+        const latest = readings[readings.length - 1];
+        return `- ${k}: actual ${latest?.value ?? 'N/A'} vs meta ${def.target_value} ${def.measurement_unit}`;
+      });
+      return [
+        {
+          reportId: 'REP-KPI-01',
+          title: 'Informe Ejecutivo de KPIs y Desempeño Organizacional',
+          type: 'Desempeño KPIs',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `Puntuación general de desempeño ${pd.overall_performance_score}/100 sobre ${pd.total_kpis_tracked} KPIs (Financieros: ${pd.financial_kpis_count}, Operacionales: ${pd.operational_kpis_count}, Cliente: ${pd.customer_kpis_count}).`,
+          metrics: {
+            'Puntuación General': `${pd.overall_performance_score}/100`,
+            'KPIs Monitoreados': pd.total_kpis_tracked,
+            'Nivel Excelente': pd.kpis_excellent,
+            'Nivel Bueno': pd.kpis_good
+          },
+          recommendations: kpiLines,
+          textReport: `REPORTE DE DESEMPEÑO Y KPIs\nFecha: ${dateStr}\nPuntuación general: ${pd.overall_performance_score}/100\nTotal KPIs: ${pd.total_kpis_tracked}\n\nLecturas:\n${kpiLines.join('\n')}`
+        }
+      ];
+    }
+
+    if (agent instanceof PSAEINGOperationsAgent) {
+      const mods = agent.getDashboardModules();
+      const total = Object.keys(mods).length;
+      const active = Object.values(mods).filter((m) => m.status === 'active').length;
+      const gaps = Object.entries(mods).filter(([, m]) => m.status === 'gap').map(([k]) => k);
+      return [
+        {
+          reportId: 'REP-PSAEING-01',
+          title: 'Informe de Brechas PSAEING v5 y Recomendaciones al Consejo',
+          type: 'Operativo ERP',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `${total} módulos evaluados en PSAEING v5: ${active} activos, ${gaps.length} brechas detectadas (${gaps.join(', ')}).`,
+          metrics: {
+            'Módulos Evaluados': total,
+            'Módulos Activos': active,
+            'Brechas Críticas': gaps.length,
+            'Cobertura Inicial': `${Math.round(((total - gaps.length) / total) * 100)}%`
+          },
+          recommendations: [
+            'Prioridad Crítica: Implementar Dashboard Visual en tiempo real con KPIs.',
+            'Automatizar cumplimiento tributario DIAN y sistema de Costeo e Inventarios.',
+            'Integrar Analítica Financiera predictiva y métricas HSEQ.'
+          ],
+          textReport: `INFORME DE BRECHAS PSAEING v5 - JUNTA DIRECTIVA\nFecha: ${dateStr}\nMódulos evaluados: ${total}\nActivos: ${active}\nBrechas identificadas (${gaps.length}): ${gaps.join(', ')}`
+        }
+      ];
+    }
+
+    if (agent instanceof WhatsAppBotMarketingAgent) {
+      const st = agent.getSystemStatus();
+      return [
+        {
+          reportId: 'REP-WA-01',
+          title: 'Informe de Campañas y Captación WhatsApp Bot',
+          type: 'Marketing Digital',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `Bot operativo en línea ${st.phone_number} con plantillas para segmento propiedad horizontal e industria.`,
+          metrics: {
+            'Línea WhatsApp': st.phone_number,
+            'Suscriptores': st.total_subscribers,
+            'Campañas Totales': st.total_campaigns,
+            'Campañas Activas': st.active_campaigns
+          },
+          recommendations: [
+            'Ejecutar campaña de lanzamiento Propiedad Horizontal con primera mensualidad gratuita.',
+            'Segmentar leads por ciudad (Bogotá, Medellín, Cali) para seguimiento comercial.'
+          ],
+          textReport: `INFORME WHATSAPP MARKETING BOT (${st.phone_number})\nFecha: ${dateStr}\nSuscriptores registrados: ${st.total_subscribers}\nCampañas activas: ${st.active_campaigns}\nCampañas totales: ${st.total_campaigns}`
+        }
+      ];
+    }
+
+    if (agent instanceof SaeingBusinessLineAgent) {
+      return [
+        {
+          reportId: `REP-BL-${entryMeta.id.toUpperCase()}`,
+          title: `Informe de Línea de Negocio: ${agent.name}`,
+          type: 'Línea de Negocio SAEING',
+          status: 'Generado',
+          generatedAt: now,
+          summary: `${agent.description} Servicios clave: ${agent.key_services.join(', ')}.`,
+          metrics: {
+            'Departamento': agent.department,
+            'Servicios Clave': agent.key_services.length,
+            'Proyectos Activos': agent.metrics.active_projects,
+            'Ejecuciones': agent.project_history.length
+          },
+          recommendations: agent.key_services.map((s) => `Mantener estándar operativo y comercial en ${s}.`),
+          textReport: `INFORME LÍNEA DE NEGOCIO: ${agent.name}\nFecha: ${dateStr}\nDepartamento: ${agent.department}\nEspecialización: ${agent.specialization}\nDescripción: ${agent.description}\nServicios clave: ${agent.key_services.join(', ')}`
+        }
+      ];
+    }
+
+    // Core EnterpriseAgent
+    const pm = agent.performance_metrics || {};
+    return [
+      {
+        reportId: `REP-CORE-${entryMeta.id.toUpperCase()}`,
+        title: `Informe Operativo de ${agent.name}`,
+        type: 'Agente Base Empresarial',
+        status: 'Generado',
+        generatedAt: now,
+        summary: `Agente especializado en ${agent.specialization} (${agent.department}). Tasa de éxito ${Math.round((pm.success_rate || 1) * 100)}%.`,
+        metrics: {
+          'Departamento': agent.department,
+          'Especialización': agent.specialization,
+          'Tareas Completadas': entryMeta.completedTasks,
+          'Tasa de Éxito': `${Math.round((pm.success_rate || 1) * 100)}%`
+        },
+        recommendations: [
+          `Continuar soporte continuo en ${agent.specialization} para el departamento ${agent.department}.`
+        ],
+        textReport: `INFORME DE AGENTE BASE: ${agent.name}\nFecha: ${dateStr}\nDepartamento: ${agent.department}\nEspecialización: ${agent.specialization}\nTareas completadas: ${entryMeta.completedTasks}`
+      }
+    ];
+  }
+
+  tickAgentWorkloads() {
+    const allManaged = [
+      ...this.agents,
+      this.financial_planning,
+      this.risk_management,
+      this.growth_strategy,
+      this.innovation,
+      this.performance_metrics
+    ];
+    if (allManaged.some((agent) => !agent._runtime)) {
+      this.getAgentsMonitoringSnapshot();
+    }
+    const now = new Date().toISOString();
+    for (const agent of allManaged) {
+      const rt = this._ensureAgentRuntime(agent);
+      const delta = Math.floor(Math.random() * 11) - 5; // -5..+5% live variance
+      rt.workload = Math.max(8, Math.min(96, rt.workload + delta));
+      rt.latencyMs = Math.max(45, Math.min(480, rt.latencyMs + (Math.floor(Math.random() * 21) - 10)));
+      if (rt.workload >= 75) {
+        agent.status = 'working';
+        rt.activeTasks = Math.max(2, rt.activeTasks);
+      } else if (rt.workload >= 30) {
+        agent.status = 'active';
+      } else {
+        agent.status = 'idle';
+      }
+      rt.lastUpdated = now;
+    }
+  }
+
+  getAgentsMonitoringSnapshot() {
+    const now = new Date().toISOString();
+    const entries = [];
+
+    const strategicAgents = [
+      {
+        agent: this.financial_planning,
+        department: 'finance',
+        specialization: 'Planificación financiera y flujo de caja',
+        category: 'strategic',
+        defaults: {
+          baseWorkload: 64,
+          activeTasks: Object.keys(this.financial_planning.revenue_streams).length,
+          completedTasks: Object.keys(this.financial_planning.budget_allocations).length + 6,
+          latencyMs: 112,
+          lastActivity: 'Proyección flujo de caja 12 meses',
+          executions: [
+            { id: 'FIN-01', task: 'Asignar presupuesto departamental', action: 'Distribución $1,000,000 en 6 áreas', output: 'Operations $400k, Mantenimiento $200k, Expansión $150k', status: 'completed', timestamp: now },
+            { id: 'FIN-02', task: 'Proyectar flujo de caja 12 meses', action: 'Simulación ingresos vs gastos con crecimiento 2%/mes', output: 'Flujo acumulado POSITIVO al mes 12', status: 'completed', timestamp: now }
+          ]
+        }
+      },
+      {
+        agent: this.risk_management,
+        department: 'compliance',
+        specialization: 'Evaluación y mitigación de riesgos',
+        category: 'strategic',
+        defaults: {
+          baseWorkload: 72,
+          activeTasks: this.risk_management.identified_risks.length,
+          completedTasks: Object.keys(this.risk_management.mitigation_plans).length + 3,
+          latencyMs: 145,
+          lastActivity: 'Monitoreo riesgos regulatorios Colombia',
+          executions: [
+            { id: 'RSK-01', task: 'Identificar riesgos financieros, operativos y regulatorios', action: 'Escaneo matriz ambiental Colombia (DIAN/INVIMA)', output: `${this.risk_management.identified_risks.length} riesgos identificados`, status: 'completed', timestamp: now },
+            { id: 'RSK-02', task: 'Generar planes de mitigación 90 días', action: 'Creación de planes por riesgo crítico/alto', output: `${Object.keys(this.risk_management.mitigation_plans).length} planes activos`, status: 'completed', timestamp: now }
+          ]
+        }
+      },
+      {
+        agent: this.growth_strategy,
+        department: 'expansion',
+        specialization: 'Expansión geográfica y entrada a mercados',
+        category: 'strategic',
+        defaults: {
+          baseWorkload: 58,
+          activeTasks: this.growth_strategy.expansion_plans.length + this.growth_strategy.market_entries.length,
+          completedTasks: 5,
+          latencyMs: 134,
+          lastActivity: 'Evaluación expansión Medellín y Cali',
+          executions: [
+            { id: 'GRW-01', task: 'Planificar expansión geográfica', action: 'Hoja de ruta 3 fases desde Bogotá', output: 'Ciudades: Medellín, Cali, Bucaramanga, Cartagena', status: 'completed', timestamp: now },
+            { id: 'GRW-02', task: 'Evaluar entrada a Propiedad Horizontal y alianza IoT', action: 'Cálculo de score de oportunidad y ROI', output: 'Probabilidad éxito 75%, alianza IoT ROI 30%', status: 'completed', timestamp: now }
+          ]
+        }
+      },
+      {
+        agent: this.innovation,
+        department: 'innovation',
+        specialization: 'Proyectos I+D y tendencias tecnológicas',
+        category: 'strategic',
+        defaults: {
+          baseWorkload: 61,
+          activeTasks: this.innovation.rd_projects.length + this.innovation.new_services.length,
+          completedTasks: this.innovation.technology_trends.length + 4,
+          latencyMs: 158,
+          lastActivity: 'Seguimiento PTAR recirculación 90%',
+          executions: [
+            { id: 'INN-01', task: 'Iniciar proyecto I+D PTAR 90%', action: 'Definición de hitos a 12 meses ($50,000)', output: '3 hitos definidos con equipo de ingeniería', status: 'completed', timestamp: now },
+            { id: 'INN-02', task: 'Lanzar servicio Manejo Integral Residencial', action: 'Modelado suscripción mensual y punto de equilibrio', output: 'Break-even estimado: 3.8 meses', status: 'completed', timestamp: now }
+          ]
+        }
+      },
+      {
+        agent: this.performance_metrics,
+        department: 'executive',
+        specialization: 'Seguimiento de KPIs y desempeño',
+        category: 'strategic',
+        defaults: {
+          baseWorkload: 52,
+          activeTasks: Object.keys(this.performance_metrics.kpi_definitions).length,
+          completedTasks: 12,
+          latencyMs: 96,
+          lastActivity: 'Consolidación tablero de KPIs',
+          executions: [
+            { id: 'KPI-01', task: 'Definir y registrar 6 KPIs clave', action: 'Evaluación financiera, operacional y de cliente', output: 'Margen 22%, Cobertura 92%, Satisfacción 88/100', status: 'completed', timestamp: now },
+            { id: 'KPI-02', task: 'Calcular puntuación global de desempeño', action: 'Agregación ponderada de metas', output: `Score consolidado: ${this.performance_metrics.getPerformanceDashboard().overall_performance_score}/100`, status: 'completed', timestamp: now }
+          ]
+        }
+      }
+    ];
+
+    for (const item of strategicAgents) {
+      const rt = this._ensureAgentRuntime(item.agent, item.defaults);
+      const entryMeta = {
+        id: item.agent.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name: item.agent.name,
+        department: item.department,
+        specialization: item.specialization,
+        category: item.category,
+        status: item.agent.status === 'initialized' ? 'active' : item.agent.status,
+        workloadPercent: rt.workload,
+        activeTasks: rt.activeTasks,
+        completedTasks: rt.completedTasks,
+        latencyMs: rt.latencyMs,
+        lastActivity: rt.lastActivity,
+        executions: rt.executions,
+        lastUpdated: rt.lastUpdated || now
+      };
+      entryMeta.reports = this._buildAgentReport(item.agent, entryMeta);
+      entries.push(entryMeta);
+    }
+
+    for (const agent of this.agents) {
+      const isBusinessLine = agent instanceof SaeingBusinessLineAgent;
+      const isPsaeing = agent instanceof PSAEINGOperationsAgent;
+      const isWhatsapp = agent instanceof WhatsAppBotMarketingAgent;
+      const category = isBusinessLine
+        ? 'business_line'
+        : isPsaeing || isWhatsapp
+          ? 'operations'
+          : 'core';
+
+      const defaultWorkload = isBusinessLine
+        ? 45 + Math.min(40, (agent.key_services?.length || 2) * 10)
+        : isPsaeing
+          ? 78
+          : isWhatsapp
+            ? 42
+            : 48;
+
+      const defaultActivity = isPsaeing
+        ? 'Análisis de brechas módulos PSAEING v5'
+        : isWhatsapp
+          ? `Canal WhatsApp ${agent.phone_number}`
+          : isBusinessLine
+            ? `Gestión línea ${agent.name}`
+            : agent.performance_metrics?.last_activity || `Coordinación ${agent.specialization}`;
+
+      const defaultExecutions = isPsaeing
+        ? [
+            { id: 'PSA-01', task: 'Parsear módulos PSAEING v5', action: 'Detección de 10 módulos ERP', output: 'CRM, MIP, TPV, DIAN, PILA, HSEQ y Analítica mapeados', status: 'completed', timestamp: now },
+            { id: 'PSA-02', task: 'Analizar brechas operativas', action: 'Comparación estado actual vs objetivo', output: '3 módulos activos y 7 brechas priorizadas para junta', status: 'completed', timestamp: now }
+          ]
+        : isWhatsapp
+          ? [
+              { id: 'WA-01', task: 'Configurar línea y plantillas comerciales', action: `Inicialización canal ${agent.phone_number}`, output: 'Plantillas de bienvenida, oferta BOT y recordatorios listas', status: 'completed', timestamp: now }
+            ]
+          : isBusinessLine
+            ? [
+                { id: `BL-${agent.name.slice(0, 4).toUpperCase()}`, task: `Operar servicios ${agent.name}`, action: `Coordinación de ${agent.key_services.join(', ')}`, output: `${agent.key_services.length} servicios clave activos en ${agent.department}`, status: 'completed', timestamp: now }
+              ]
+            : [
+                { id: `CORE-${agent.name.slice(0, 4).toUpperCase()}`, task: `Ejecutar tareas de ${agent.specialization}`, action: `Soporte continuo al departamento ${agent.department}`, output: `Agente operativo y disponible para coordinación`, status: 'completed', timestamp: now }
+              ];
+
+      const rt = this._ensureAgentRuntime(agent, {
+        baseWorkload: defaultWorkload,
+        activeTasks: isPsaeing ? 7 : isBusinessLine ? Math.max(1, agent.metrics?.active_projects || 2) : 2,
+        completedTasks: agent.performance_metrics?.tasks_completed || (isPsaeing ? 10 : 6),
+        latencyMs: isPsaeing ? 165 : isWhatsapp ? 95 : 110,
+        lastActivity: defaultActivity,
+        executions: defaultExecutions
+      });
+
+      const taskDone =
+        (agent.performance_metrics?.tasks_completed || 0) + rt.completedTasks;
+
+      const entryMeta = {
+        id: agent.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name: agent.name,
+        department: agent.department || (isPsaeing ? 'operations' : isWhatsapp ? 'marketing' : 'operations'),
+        specialization: agent.specialization || (isPsaeing ? 'ERP y control operativo PSAEING v5' : 'Marketing conversacional WhatsApp'),
+        category,
+        status: agent.status === 'initialized' || agent.status === 'ready' ? 'active' : (agent.status || 'active'),
+        workloadPercent: rt.workload,
+        activeTasks: rt.activeTasks,
+        completedTasks: taskDone,
+        latencyMs: rt.latencyMs,
+        lastActivity: agent.performance_metrics?.last_activity || rt.lastActivity,
+        executions: rt.executions,
+        lastUpdated: rt.lastUpdated || now
+      };
+      entryMeta.reports = this._buildAgentReport(agent, entryMeta);
+      entries.push(entryMeta);
+    }
+
+    const totalAgents = entries.length;
+    const activeCount = entries.filter((a) => a.status === 'active' || a.status === 'working').length;
+    const workingCount = entries.filter((a) => a.status === 'working').length;
+    const avgWorkload = totalAgents
+      ? Math.round(entries.reduce((acc, a) => acc + a.workloadPercent, 0) / totalAgents)
+      : 0;
+    const totalCompletedTasks = entries.reduce((acc, a) => acc + a.completedTasks, 0);
+
+    return {
+      updatedAt: now,
+      summary: {
+        totalAgents,
+        activeCount,
+        workingCount,
+        idleCount: entries.filter((a) => a.status === 'idle').length,
+        avgWorkloadPercent: avgWorkload,
+        totalCompletedTasks
+      },
+      agents: entries
+    };
+  }
+
+  getPsaeingAgent() {
+    return this.agents.find((a) => a instanceof PSAEINGOperationsAgent) || null;
+  }
+
+  getBoardRecommendations() {
+    const psaeingAgent = this.getPsaeingAgent();
+    const modules = psaeingAgent ? psaeingAgent.getDashboardModules() : {};
+    const recommendations = this.boardRecommendations.map((rec) => ({
+      ...rec,
+      moduleStatus: rec.moduleKey && modules[rec.moduleKey] ? modules[rec.moduleKey].status : 'active'
+    }));
+    const criticalRecommendations = recommendations.filter((r) => r.priority === 'CRÍTICO');
+    const highRecommendations = recommendations.filter((r) => r.priority === 'ALTO');
+    const total = recommendations.length;
+    const executed = recommendations.filter((r) => r.status === 'executed').length;
+    const pending = total - executed;
+    const criticalPending = criticalRecommendations.filter((r) => r.status !== 'executed').length;
+    const progressPercent = total > 0 ? Math.round((executed / total) * 100) : 0;
+
+    return {
+      summary: {
+        total,
+        executed,
+        pending,
+        criticalPending,
+        progressPercent
+      },
+      criticalRecommendations,
+      highRecommendations,
+      recommendations,
+      executionLog: this.boardExecutionLog.slice(0, 20)
+    };
+  }
+
+  executeBoardRecommendation(recId) {
+    const rec = this.boardRecommendations.find((r) => r.id === recId);
+    if (!rec) return null;
+
+    if (rec.status === 'executed') {
+      return {
+        alreadyExecuted: true,
+        recommendation: { ...rec },
+        boardRecommendations: this.getBoardRecommendations(),
+        psaeingModules: this.getPsaeingAgent()?.getDashboardModules() || {},
+        agents_snapshot: this.getAgentsMonitoringSnapshot(),
+        sustainabilityReport: this.getCompanySustainabilityReport()
+      };
+    }
+
+    const now = new Date().toISOString();
+    const psaeingAgent = this.getPsaeingAgent();
+    if (psaeingAgent && rec.moduleKey) {
+      psaeingAgent.activateModule(rec.moduleKey);
+    }
+
+    // Apply tangible domain side effects in the multi-agent system
+    if (rec.id === 'REC-001') {
+      this.performance_metrics.recordKpiReading('cobertura_servicios', 96, 'Dashboard Visual KPI en tiempo real implementado');
+      this.performance_metrics.recordKpiReading('satisfacción_cliente', 91, 'Visibilidad ejecutiva activa');
+    } else if (rec.id === 'REC-002') {
+      this.financial_planning.calculateProfitability(110000, 68200, 'costeo_inventarios_opt');
+    } else if (rec.id === 'REC-003') {
+      for (const risk of this.risk_management.identified_risks) {
+        if (risk.category === 'regulatory' && this.risk_management.mitigation_plans[risk.risk_id]) {
+          this.risk_management.mitigation_plans[risk.risk_id].progress = 100;
+          this.risk_management.mitigation_plans[risk.risk_id].status = 'completed';
+        }
+      }
+    } else if (rec.id === 'REC-004') {
+      this.financial_planning.projectCashFlow(12);
+      this.performance_metrics.recordKpiReading('margen_beneficio', 35, 'Modelado financiero predictivo activo');
+    } else if (rec.id === 'REC-006') {
+      this.performance_metrics.recordKpiReading('tasa_retención', 88, 'Segmentación CRM y engagement WhatsApp activo');
+      const wa = this.agents.find((a) => a instanceof WhatsAppBotMarketingAgent);
+      if (wa && wa.campaigns.length === 0) {
+        const camp = wa.createCampaign('Segmentación CRM Consejo', 'propiedad_horizontal', [
+          { text: 'Programa de fidelización y mantenimiento preventivo SAEING.', type: 'service_offer' }
+        ]);
+        camp.status = 'active';
+      }
+    } else if (rec.id === 'REC-007') {
+      this.performance_metrics.recordKpiReading('tiempo_respuesta', 3.2, 'Protocolos preventivos MIP integrados');
+    } else if (rec.id === 'REC-008') {
+      this.performance_metrics.recordKpiReading('crecimiento_mensual', 11, 'TPV integrado con Inventario y CRM');
+    }
+
+    // Dispatch execution onto the responsible AI agent so its timeline, workload, and reports update
+    const taskDescription = `[Consejo ${rec.id}] ${rec.area}: ${rec.action}`;
+    let execRes = this.executeAgentTask(rec.assignedAgentId, taskDescription);
+    if (!execRes) {
+      execRes = this.executeAgentTask('psaeingoperationsagent', taskDescription);
+    }
+
+    rec.status = 'executed';
+    rec.executedAt = now;
+    rec.executionResult = `${rec.deliverable}. Módulo "${rec.moduleKey}" activado en PSAEING v5.`;
+
+    this.boardExecutionLog.unshift({
+      id: `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      recommendationId: rec.id,
+      area: rec.area,
+      priority: rec.priority,
+      action: rec.action,
+      agentName: execRes?.executedAgent?.name || rec.assignedAgentName,
+      result: rec.executionResult,
+      timestamp: now
+    });
+    this.boardExecutionLog = this.boardExecutionLog.slice(0, 30);
+
+    return {
+      alreadyExecuted: false,
+      recommendation: { ...rec, moduleStatus: psaeingAgent?.getDashboardModules()[rec.moduleKey]?.status || 'active' },
+      boardRecommendations: this.getBoardRecommendations(),
+      psaeingModules: psaeingAgent ? psaeingAgent.getDashboardModules() : {},
+      agents_snapshot: this.getAgentsMonitoringSnapshot(),
+      sustainabilityReport: this.getCompanySustainabilityReport()
+    };
+  }
+
+  executeCriticalBoardRecommendations() {
+    const pendingCritical = this.boardRecommendations.filter(
+      (r) => r.priority === 'CRÍTICO' && r.status !== 'executed'
+    );
+    const executedList = [];
+    for (const rec of pendingCritical) {
+      const res = this.executeBoardRecommendation(rec.id);
+      if (res && !res.alreadyExecuted) {
+        executedList.push(res.recommendation);
+      }
+    }
+    return {
+      executedCount: executedList.length,
+      executedRecommendations: executedList,
+      boardRecommendations: this.getBoardRecommendations(),
+      psaeingModules: this.getPsaeingAgent()?.getDashboardModules() || {},
+      agents_snapshot: this.getAgentsMonitoringSnapshot(),
+      sustainabilityReport: this.getCompanySustainabilityReport()
+    };
+  }
+
+  executeAllBoardRecommendations() {
+    const pending = this.boardRecommendations.filter((r) => r.status !== 'executed');
+    const executedList = [];
+    for (const rec of pending) {
+      const res = this.executeBoardRecommendation(rec.id);
+      if (res && !res.alreadyExecuted) {
+        executedList.push(res.recommendation);
+      }
+    }
+    return {
+      executedCount: executedList.length,
+      executedRecommendations: executedList,
+      boardRecommendations: this.getBoardRecommendations(),
+      psaeingModules: this.getPsaeingAgent()?.getDashboardModules() || {},
+      agents_snapshot: this.getAgentsMonitoringSnapshot(),
+      sustainabilityReport: this.getCompanySustainabilityReport()
+    };
+  }
+
+  getAllAgentReports() {
+    const snapshot = this.getAgentsMonitoringSnapshot();
+    const reports = [];
+    for (const agent of snapshot.agents) {
+      for (const rep of agent.reports || []) {
+        reports.push({
+          ...rep,
+          agentId: agent.id,
+          agentName: agent.name,
+          department: agent.department
+        });
+      }
+    }
+    return {
+      generatedAt: snapshot.updatedAt,
+      totalReports: reports.length,
+      executiveSustainabilityReport: this.getCompanySustainabilityReport(),
+      reports
     };
   }
 

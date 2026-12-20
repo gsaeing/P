@@ -279,6 +279,342 @@
             }
         }
         
+        /* Agent Monitoring Panel */
+        .agent-monitor-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .monitor-select {
+            padding: 0.4rem 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            color: var(--text-dark);
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .btn-monitor {
+            padding: 0.45rem 0.85rem;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .btn-monitor:hover {
+            background: var(--secondary);
+        }
+
+        .btn-monitor:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-monitor-secondary {
+            background: var(--medium-bg);
+            color: var(--text-dark);
+        }
+
+        .btn-monitor-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .agent-monitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .agent-card {
+            background: var(--light-bg);
+            border: 1px solid var(--medium-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .agent-card.status-working {
+            border-left-color: var(--accent);
+        }
+
+        .agent-card.status-idle {
+            border-left-color: var(--text-light);
+        }
+
+        .agent-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .agent-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+            word-break: break-word;
+        }
+
+        .agent-status-pill {
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .pill-active { background: #d5f5e3; color: var(--success); }
+        .pill-working { background: #fff3e0; color: var(--accent); }
+        .pill-idle { background: #e2e8f0; color: var(--text-light); }
+
+        .agent-dept {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .workload-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .agent-stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.7rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid #dee2e6;
+            font-size: 0.74rem;
+            color: var(--text-light);
+        }
+
+        .agent-activity {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            background: white;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .agent-card {
+            cursor: pointer;
+        }
+
+        .agent-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(31, 78, 121, 0.2);
+            background: #f0f6fc;
+        }
+
+        .agent-exec-preview {
+            margin-top: 0.55rem;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.72rem;
+        }
+
+        .agent-exec-preview-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+        }
+
+        .agent-exec-item {
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.45;
+        }
+
+        .agent-report-row {
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .agent-report-chip {
+            font-size: 0.7rem;
+            background: #e8f1fa;
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .btn-card-inspect {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.25rem 0.55rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-card-inspect:hover {
+            background: var(--secondary);
+        }
+
+        /* Agent Inspector & Reports */
+        .inspector-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .inspector-box {
+            background: var(--light-bg);
+            border: 1px solid var(--medium-bg);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .inspector-box h4 {
+            font-size: 0.92rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .exec-timeline-item {
+            background: white;
+            border-left: 3px solid var(--success);
+            border-radius: 6px;
+            padding: 0.65rem 0.8rem;
+            margin-bottom: 0.6rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        .exec-timeline-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            gap: 0.5rem;
+        }
+
+        .exec-timeline-output {
+            font-size: 0.78rem;
+            color: var(--text-dark);
+            margin-top: 0.25rem;
+        }
+
+        .exec-timeline-time {
+            font-size: 0.68rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        .task-dispatch-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .task-input {
+            flex: 1;
+            padding: 0.45rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .report-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.5rem;
+            margin: 0.7rem 0;
+        }
+
+        .report-metric-pill {
+            background: var(--light-bg);
+            border-radius: 6px;
+            padding: 0.45rem 0.6rem;
+        }
+
+        .report-metric-label {
+            font-size: 0.68rem;
+            color: var(--text-light);
+        }
+
+        .report-metric-val {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .report-pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.74rem;
+            white-space: pre-wrap;
+            max-height: 180px;
+            overflow-y: auto;
+            margin-top: 0.6rem;
+        }
+
+        @media (max-width: 900px) {
+            .inspector-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .header-content {
@@ -329,6 +665,92 @@
                 </div>
             </div>
         </div>
+
+        <div class="tile" id="agent-monitoring-panel">
+            <div class="tile-header" style="flex-wrap: wrap; gap: 0.8rem;">
+                <div>
+                    <h3>🤖 Monitor de Agentes IA en Tiempo Real</h3>
+                    <div id="agent-monitor-updated" style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem;">Sincronizando telemetría...</div>
+                </div>
+                <div class="agent-monitor-controls">
+                    <select id="agent-status-filter" class="monitor-select" aria-label="Filtrar agentes por estado">
+                        <option value="all">Todos los agentes</option>
+                        <option value="active">Activos</option>
+                        <option value="working">En Proceso (Alta Carga)</option>
+                        <option value="idle">En Espera</option>
+                        <option value="high-load">Carga ≥ 70%</option>
+                    </select>
+                    <button type="button" id="toggle-auto-refresh" class="btn-monitor btn-monitor-secondary" title="Pausar o reanudar actualización cada 3s">
+                        <i class="fas fa-sync-alt fa-spin" id="auto-refresh-icon"></i>
+                        <span id="auto-refresh-label">En vivo (3s)</span>
+                    </button>
+                    <button type="button" id="dispatch-cycle-btn" class="btn-monitor">
+                        <i class="fas fa-play"></i>
+                        <span>Ejecutar Ciclo</span>
+                    </button>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-tile">
+                    <div class="metric-value" id="monitor-active-count">0</div>
+                    <div class="metric-label">Agentes Activos</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="monitor-working-count">0</div>
+                    <div class="metric-label">Alta Demanda</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="monitor-avg-workload">0%</div>
+                    <div class="metric-label">Carga Promedio</div>
+                </div>
+                <div class="metric-tile">
+                    <div class="metric-value" id="monitor-total-tasks">0</div>
+                    <div class="metric-label">Tareas Completadas</div>
+                </div>
+            </div>
+            <div id="agent-monitor-grid" class="agent-monitor-grid">
+                <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando estado de agentes...</p>
+            </div>
+        </div>
+
+        <div class="tile" id="agent-inspector-panel">
+            <div class="tile-header" style="flex-wrap: wrap; gap: 0.8rem;">
+                <div>
+                    <h3>🔍 Ejecución Detallada e Informes por Agente</h3>
+                    <div id="inspector-subtitle" style="font-size: 0.78rem; color: var(--text-light); margin-top: 0.2rem;">Selecciona un agente arriba o en el selector para ver qué ejecuta y los informes que genera.</div>
+                </div>
+                <div class="agent-monitor-controls">
+                    <select id="inspector-agent-select" class="monitor-select" aria-label="Seleccionar agente para inspeccionar"></select>
+                </div>
+            </div>
+            <div id="agent-inspector-content">
+                <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando detalle del agente...</p>
+            </div>
+        </div>
+
+        <div class="tile" id="reports-center-panel">
+            <div class="tile-header" style="flex-wrap: wrap; gap: 0.8rem;">
+                <h3>📑 Centro de Informes Generados por los Agentes</h3>
+                <span class="status status-active" id="reports-total-badge">0 informes</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="reports-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Agente</th>
+                            <th>Informe Generado</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6" style="color: var(--text-light);">Cargando informes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
         
         <div class="tile">
             <div class="tile-header">
@@ -351,9 +773,16 @@
             </div>
         </div>
         
-        <div class="tile">
-            <div class="tile-header">
+        <div class="tile" id="critical-priorities-panel">
+            <div class="tile-header" style="flex-wrap: wrap; gap: 0.6rem;">
                 <h3>⚠️ Prioridades Críticas</h3>
+                <div class="agent-monitor-controls">
+                    <span class="status status-warning" id="critical-progress-badge">0/5 ejecutadas</span>
+                    <button type="button" id="execute-critical-btn" class="btn-monitor" style="background: var(--error);" onclick="executeCriticalRecommendations()">
+                        <i class="fas fa-bolt"></i>
+                        <span>Ejecutar Críticas</span>
+                    </button>
+                </div>
             </div>
             <div id="critical-recs" class="metrics-grid">
                 <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando recomendaciones...</p>
@@ -379,11 +808,41 @@
             </table>
         </div>
         
-        <div class="tile">
-            <div class="tile-header">
-                <h3>💡 Recomendaciones Consejo</h3>
+        <div class="tile" id="board-recommendations-panel">
+            <div class="tile-header" style="flex-wrap: wrap; gap: 0.6rem;">
+                <div>
+                    <h3>💡 Recomendaciones Consejo</h3>
+                    <div id="board-recs-subtitle" style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.15rem;">Ejecuta las recomendaciones individualmente, por prioridad crítica o todas en lote.</div>
+                </div>
+                <div class="agent-monitor-controls">
+                    <select id="board-recs-filter" class="monitor-select" aria-label="Filtrar recomendaciones">
+                        <option value="all">Todas</option>
+                        <option value="pending">Pendientes</option>
+                        <option value="executed">Ejecutadas</option>
+                        <option value="critical">Solo Críticas</option>
+                        <option value="high">Solo Altas</option>
+                    </select>
+                    <button type="button" id="execute-critical-board-btn" class="btn-monitor" style="background: var(--error);" onclick="executeCriticalRecommendations()">
+                        <i class="fas fa-bolt"></i>
+                        <span>Ejecutar Críticas</span>
+                    </button>
+                    <button type="button" id="execute-all-recs-btn" class="btn-monitor" style="background: var(--success);" onclick="executeAllBoardRecommendations()">
+                        <i class="fas fa-check-double"></i>
+                        <span>Ejecutar Todas</span>
+                    </button>
+                </div>
             </div>
-            <div id="board-recs" style="max-height: 300px; overflow-y: auto;">
+            <div style="margin-bottom: 0.9rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.25rem;">
+                    <span id="board-progress-label">Progreso de ejecución: 0 de 0</span>
+                    <span id="board-progress-pct" style="color: var(--primary);">0%</span>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" id="board-progress-fill" style="width: 0%; background: var(--success);"></div>
+                </div>
+            </div>
+            <div id="board-exec-banner" style="display: none; background: #d5f5e3; border-left: 4px solid var(--success); color: #14532d; padding: 0.65rem 0.9rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.9rem;"></div>
+            <div id="board-recs" style="max-height: 460px; overflow-y: auto;">
                 <p style="color: var(--text-light); font-style: italic; padding: 1rem;">Cargando recomendaciones para el consejo...</p>
             </div>
         </div>
@@ -459,6 +918,10 @@
         };
         
         // Initialize dashboard
+        let agentMonitorTimer = null;
+        let autoRefreshEnabled = true;
+        let selectedAgentId = null;
+
         document.addEventListener('DOMContentLoaded', async function() {
             try {
                 const response = await fetch('/api/dashboard');
@@ -470,19 +933,24 @@
                 console.warn('Using local dashboard snapshot', e);
             }
             initDashboard();
+            setupAgentMonitoringControls();
+            startAgentPolling();
         });
         
         function initDashboard() {
             const totalAgentsEl = document.getElementById('total-agents');
             if (totalAgentsEl) {
                 const deptAgents = Object.values(dashboardData.departments || {}).reduce((acc, d) => acc + (d.agents || 0), 0);
-                totalAgentsEl.textContent = dashboardData.totalAgents || deptAgents;
+                totalAgentsEl.textContent = dashboardData.agentsMonitoring?.summary?.totalAgents || dashboardData.totalAgents || deptAgents;
             }
             const budgetEl = document.getElementById('budget');
             if (budgetEl && dashboardData.budget) {
                 budgetEl.textContent = '$' + Number(dashboardData.budget).toLocaleString('en-US');
             }
             renderDepartmentCoverage();
+            renderAgentMonitoringPanel();
+            renderAgentInspector();
+            renderReportsCenter();
             renderPSAEINGModules();
             renderCriticalRecommendations();
             renderDepartmentTable();
@@ -538,33 +1006,71 @@
             container.innerText = `Módulos: ${Object.keys(modules).length} identificados, ${active} activos`;
         }
         
+        function getNormalizedRecommendations() {
+            if (dashboardData.boardRecommendations && Array.isArray(dashboardData.boardRecommendations.recommendations)) {
+                return dashboardData.boardRecommendations.recommendations;
+            }
+            const crit = (dashboardData.criticalRecommendations || []).map((r, i) => ({
+                id: r.id || `REC-00${i + 1}`,
+                priority: r.priority || 'CRÍTICO',
+                status: r.status || 'pending',
+                ...r
+            }));
+            const high = (dashboardData.highRecommendations || []).map((r, i) => ({
+                id: r.id || `REC-00${crit.length + i + 1}`,
+                priority: r.priority || 'ALTO',
+                status: r.status || 'pending',
+                ...r
+            }));
+            return [...crit, ...high];
+        }
+
         function renderCriticalRecommendations() {
             const recsContainer = document.getElementById('critical-recs');
-            
-            // Critical
+            const badgeEl = document.getElementById('critical-progress-badge');
+            const execBtn = document.getElementById('execute-critical-btn');
+            const allRecs = getNormalizedRecommendations();
+            const criticalOnly = allRecs.filter((r) => r.priority === 'CRÍTICO');
+            const critDone = criticalOnly.filter((r) => r.status === 'executed').length;
+            const critPending = criticalOnly.length - critDone;
+
+            if (badgeEl) {
+                badgeEl.textContent = `${critDone}/${criticalOnly.length} ejecutadas`;
+                badgeEl.className = critPending === 0 ? 'status status-active' : 'status status-warning';
+            }
+            if (execBtn) {
+                execBtn.disabled = critPending === 0;
+                execBtn.innerHTML = critPending === 0
+                    ? '<i class="fas fa-check-circle"></i><span>Críticas Completadas</span>'
+                    : `<i class="fas fa-bolt"></i><span>Ejecutar Críticas (${critPending})</span>`;
+            }
+
             let html = '';
-            dashboardData.criticalRecommendations.forEach((rec, i) => {
+            allRecs.forEach((rec) => {
+                const isDone = rec.status === 'executed';
+                const isCrit = rec.priority === 'CRÍTICO';
+                const borderColor = isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--accent)');
+                const titleColor = isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--accent)');
+
                 html += `
-                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--error);">
-                        <div style="font-weight: 600; color: var(--error); font-size: 0.9rem;">${rec.area}</div>
-                        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem;">${rec.action}</div>
-                        <div style="margin-top: 0.3rem;">
-                            <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.3rem;">${rec.impact}</span>
-                            <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">${rec.effort}</span>
+                    <div style="background: ${isDone ? '#f0fdf4' : '#fff'}; padding: 0.85rem; margin-bottom: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; border-left: 4px solid ${borderColor}; display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.4rem;">
+                                <div style="font-weight: 700; color: ${titleColor}; font-size: 0.9rem;">${escapeHtml(rec.area)}</div>
+                                <span style="background: ${isDone ? '#d5f5e3' : (isCrit ? '#fee2e2' : '#fef3c7')}; color: ${isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--warning)')}; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.65rem; font-weight: 700;">${isDone ? 'EJECUTADA' : escapeHtml(rec.priority)}</span>
+                            </div>
+                            <div style="font-size: 0.78rem; color: var(--text-light); margin-top: 0.2rem;">${escapeHtml(rec.action)}</div>
+                            ${isDone && rec.executionResult ? `<div style="font-size: 0.72rem; color: #166534; margin-top: 0.3rem;"><i class="fas fa-check-circle"></i> ${escapeHtml(rec.executionResult)}</div>` : ''}
                         </div>
-                    </div>
-                `;
-            });
-            
-            // High
-            dashboardData.highRecommendations.forEach((rec) => {
-                html += `
-                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--accent);">
-                        <div style="font-weight: 600; color: var(--accent); font-size: 0.9rem;">${rec.area}</div>
-                        <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem;">${rec.action}</div>
-                        <div style="margin-top: 0.3rem;">
-                            <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.3rem;">${rec.impact}</span>
-                            <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">${rec.effort}</span>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-top: 0.2rem;">
+                            <div>
+                                <span style="background: #fee2e2; color: var(--error); padding: 0.18rem 0.4rem; border-radius: 4px; font-size: 0.68rem; margin-right: 0.25rem;">${escapeHtml(rec.impact)}</span>
+                                <span style="background: #fef3c7; color: var(--warning); padding: 0.18rem 0.4rem; border-radius: 4px; font-size: 0.68rem;">${escapeHtml(rec.effort)}</span>
+                            </div>
+                            ${isDone
+                                ? `<button type="button" class="btn-card-inspect" style="background: var(--success);" onclick="selectAgent('${escapeHtml(rec.assignedAgentId || 'psaeingoperationsagent')}', true)">Ver agente</button>`
+                                : `<button type="button" class="btn-card-inspect" style="background: ${isCrit ? 'var(--error)' : 'var(--accent)'};" onclick="executeSingleRecommendation('${escapeHtml(rec.id)}')">Ejecutar</button>`
+                            }
                         </div>
                     </div>
                 `;
@@ -581,13 +1087,17 @@
             let html = '';
             for (const [module, department] of Object.entries(alignment)) {
                 const modData = modules[module];
-                const status = modData ? (modData.status === 'active' ? 'Activo' : 'Gap') : 'No identificado';
+                const status = modData
+                    ? (modData.status === 'active' ? 'Activo' : (modData.status === 'identified' ? 'Identificado' : 'Gap'))
+                    : 'No identificado';
+                const statusBg = status === 'Activo' ? '#d5f5e3' : (status === 'Identificado' ? '#fff8e1' : '#fdf2f2');
+                const statusColor = status === 'Activo' ? 'var(--success)' : (status === 'Identificado' ? 'var(--warning)' : 'var(--error)');
                 const impact = modData && modData.critical ? 'Crítico' : 'Mediano';
                 
                 html += `<tr>
-                    <td>${department}</td>
-                    <td>${module}</td>
-                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${status === 'Activo' ? '#d5f5e3' : '#fdf2f2'}; color: ${status === 'Activo' ? 'var(--success)' : 'var(--error)'}; font-size: 0.75rem;">${status}</span></td>
+                    <td>${escapeHtml(department)}</td>
+                    <td>${escapeHtml(module)}</td>
+                    <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${statusBg}; color: ${statusColor}; font-size: 0.75rem; font-weight: 600;">${status}</span></td>
                     <td><span style="padding: 0.2rem 0.4rem; border-radius: 4px; background: ${impact === 'Crítico' ? '#fee2e2' : '#e2e8f0'}; color: ${impact === 'Crítico' ? 'var(--error)' : 'var(--text-light)'}; font-size: 0.75rem;">${impact}</span></td>
                 </tr>`;
             }
@@ -597,40 +1107,189 @@
         
         function renderBoardRecommendations() {
             const recsContainer = document.getElementById('board-recs');
-            
-            let html = '';
-            
-            // Critical recommendations
-            dashboardData.criticalRecommendations.forEach((rec, i) => {
-                html += `
-                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--error); display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; color: var(--error); font-size: 0.9rem;">${rec.area}</div>
-                            <div style="font-size: 0.75rem; color: var(--text-light);">${rec.action}</div>
-                        </div>
-                        <span style="background: #fee2e2; color: var(--error); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">CRÍTICO</span>
-                    </div>
-                `;
-            });
-            
-            // High recommendations
-            dashboardData.highRecommendations.forEach((rec) => {
-                html += `
-                    <div style="background: #fff; padding: 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; border-left: 4px solid var(--accent); display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: 600; color: var(--accent); font-size: 0.9rem;">${rec.area}</div>
-                            <div style="font-size: 0.75rem; color: var(--text-light);">${rec.action}</div>
-                        </div>
-                        <span style="background: #fef3c7; color: var(--warning); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600;">ALTO</span>
-                    </div>
-                `;
-            });
-            
-            if (dashboardData.criticalRecommendations.length === 0 && dashboardData.highRecommendations.length === 0) {
-                html = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay recomendaciones pendientes</p>';
+            const filterVal = document.getElementById('board-recs-filter')?.value || 'all';
+            const allRecs = getNormalizedRecommendations();
+            const total = allRecs.length;
+            const executedCount = allRecs.filter((r) => r.status === 'executed').length;
+            const pendingCount = total - executedCount;
+            const critPending = allRecs.filter((r) => r.priority === 'CRÍTICO' && r.status !== 'executed').length;
+            const pct = total > 0 ? Math.round((executedCount / total) * 100) : 0;
+
+            const progLabel = document.getElementById('board-progress-label');
+            const progPct = document.getElementById('board-progress-pct');
+            const progFill = document.getElementById('board-progress-fill');
+            const execAllBtn = document.getElementById('execute-all-recs-btn');
+            const execCritBoardBtn = document.getElementById('execute-critical-board-btn');
+
+            if (progLabel) progLabel.textContent = `Progreso de ejecución: ${executedCount} de ${total} recomendaciones ejecutadas`;
+            if (progPct) progPct.textContent = `${pct}%`;
+            if (progFill) progFill.style.width = `${pct}%`;
+            if (execAllBtn) {
+                execAllBtn.disabled = pendingCount === 0;
+                execAllBtn.innerHTML = pendingCount === 0
+                    ? '<i class="fas fa-check-circle"></i><span>Todas Ejecutadas</span>'
+                    : `<i class="fas fa-check-double"></i><span>Ejecutar Todas (${pendingCount})</span>`;
             }
-            
-            recsContainer.innerHTML = html;
+            if (execCritBoardBtn) {
+                execCritBoardBtn.disabled = critPending === 0;
+                execCritBoardBtn.innerHTML = critPending === 0
+                    ? '<i class="fas fa-check-circle"></i><span>Críticas OK</span>'
+                    : `<i class="fas fa-bolt"></i><span>Ejecutar Críticas (${critPending})</span>`;
+            }
+
+            const filtered = allRecs.filter((rec) => {
+                if (filterVal === 'pending') return rec.status !== 'executed';
+                if (filterVal === 'executed') return rec.status === 'executed';
+                if (filterVal === 'critical') return rec.priority === 'CRÍTICO';
+                if (filterVal === 'high') return rec.priority === 'ALTO';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                recsContainer.innerHTML = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay recomendaciones para el filtro seleccionado.</p>';
+                return;
+            }
+
+            recsContainer.innerHTML = filtered.map((rec) => {
+                const isDone = rec.status === 'executed';
+                const isCrit = rec.priority === 'CRÍTICO';
+                const borderColor = isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--accent)');
+                const titleColor = isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--accent)');
+                const badgeBg = isDone ? '#d5f5e3' : (isCrit ? '#fee2e2' : '#fef3c7');
+                const badgeColor = isDone ? 'var(--success)' : (isCrit ? 'var(--error)' : 'var(--warning)');
+
+                return `
+                    <div style="background: ${isDone ? '#f0fdf4' : '#fff'}; padding: 0.85rem; margin-bottom: 0.6rem; border-radius: 8px; border: 1px solid #e9ecef; border-left: 4px solid ${borderColor}; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+                        <div style="flex: 1; min-width: 240px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-light);">${escapeHtml(rec.id)}</span>
+                                <span style="font-weight: 700; color: ${titleColor}; font-size: 0.92rem;">${escapeHtml(rec.area)}</span>
+                                <span style="background: ${badgeBg}; color: ${badgeColor}; padding: 0.16rem 0.45rem; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">${isDone ? 'EJECUTADA ✓' : escapeHtml(rec.priority)}</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--text-dark); margin-top: 0.2rem;">${escapeHtml(rec.action)}</div>
+                            <div style="font-size: 0.72rem; color: var(--text-light); margin-top: 0.25rem;">
+                                Agente asignado: <strong>${escapeHtml(rec.assignedAgentName || 'PSAEINGOperationsAgent')}</strong> · Módulo: <strong>${escapeHtml(rec.moduleKey || rec.area)}</strong> (${escapeHtml(rec.moduleStatus || (isDone ? 'active' : 'gap'))})
+                            </div>
+                            ${isDone ? `
+                                <div style="font-size: 0.75rem; color: #166534; margin-top: 0.35rem; background: #dcfce7; padding: 0.35rem 0.6rem; border-radius: 4px;">
+                                    <i class="fas fa-check-circle"></i> ${escapeHtml(rec.executionResult || 'Ejecutada con éxito')}
+                                    ${rec.executedAt ? `<span style="color: #15803d; margin-left: 0.4rem;">(${new Date(rec.executedAt).toLocaleTimeString('es-CO')})</span>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.45rem;">
+                            ${rec.assignedAgentId ? `<button type="button" class="btn-monitor btn-monitor-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.74rem;" onclick="selectAgent('${escapeHtml(rec.assignedAgentId)}', true)">Ver Agente</button>` : ''}
+                            ${isDone
+                                ? `<span class="status status-active"><i class="fas fa-check"></i> Lista</span>`
+                                : `<button type="button" class="btn-monitor" style="padding: 0.38rem 0.75rem; font-size: 0.76rem; background: ${isCrit ? 'var(--error)' : 'var(--primary)'};" onclick="executeSingleRecommendation('${escapeHtml(rec.id)}', this)"><i class="fas fa-play"></i><span>Ejecutar</span></button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showBoardBanner(message, isError = false) {
+            const banner = document.getElementById('board-exec-banner');
+            if (!banner) return;
+            banner.style.display = 'block';
+            banner.style.background = isError ? '#fee2e2' : '#d5f5e3';
+            banner.style.borderLeftColor = isError ? 'var(--error)' : 'var(--success)';
+            banner.style.color = isError ? '#7f1d1d' : '#14532d';
+            banner.textContent = message;
+        }
+
+        function applyRecommendationsUpdate(data) {
+            if (data.boardRecommendations) {
+                dashboardData.boardRecommendations = data.boardRecommendations;
+                dashboardData.criticalRecommendations = data.boardRecommendations.criticalRecommendations;
+                dashboardData.highRecommendations = data.boardRecommendations.highRecommendations;
+            }
+            if (data.psaeingModules) {
+                dashboardData.psaeingModules = data.psaeingModules;
+            }
+            if (data.agents_snapshot) {
+                dashboardData.agentsMonitoring = data.agents_snapshot;
+            }
+            if (data.sustainabilityReport) {
+                dashboardData.sustainabilityReport = data.sustainabilityReport;
+            }
+            renderPSAEINGModules();
+            renderDepartmentTable();
+            renderCriticalRecommendations();
+            renderBoardRecommendations();
+            renderAgentMonitoringPanel();
+            renderAgentInspector();
+            renderReportsCenter();
+        }
+
+        async function executeSingleRecommendation(recId, btnEl = null) {
+            if (btnEl) btnEl.disabled = true;
+            try {
+                const res = await fetch(`/api/recommendations/${encodeURIComponent(recId)}/execute`, {
+                    method: 'POST'
+                });
+                if (!res.ok) throw new Error('Error al ejecutar recomendación');
+                const data = await res.json();
+                applyRecommendationsUpdate(data);
+                const rec = data.recommendation;
+                showBoardBanner(
+                    data.alreadyExecuted
+                        ? `La recomendación ${recId} (${rec?.area || ''}) ya estaba ejecutada.`
+                        : `✅ Ejecutada ${recId} (${rec.area}): ${rec.executionResult}`
+                );
+            } catch (e) {
+                console.warn('Error executing recommendation', e);
+                showBoardBanner(`No se pudo ejecutar la recomendación ${recId}.`, true);
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        async function executeCriticalRecommendations() {
+            const btn1 = document.getElementById('execute-critical-btn');
+            const btn2 = document.getElementById('execute-critical-board-btn');
+            if (btn1) btn1.disabled = true;
+            if (btn2) btn2.disabled = true;
+            try {
+                const res = await fetch('/api/recommendations/execute-critical', { method: 'POST' });
+                if (!res.ok) throw new Error('Error al ejecutar prioridades críticas');
+                const data = await res.json();
+                applyRecommendationsUpdate(data);
+                showBoardBanner(
+                    data.executedCount > 0
+                        ? `✅ Se ejecutaron ${data.executedCount} prioridades críticas. Progreso Consejo: ${data.boardRecommendations.summary.progressPercent}%.`
+                        : 'Todas las prioridades críticas ya se encontraban ejecutadas.'
+                );
+            } catch (e) {
+                console.warn('Error executing critical recommendations', e);
+                showBoardBanner('Error al ejecutar las prioridades críticas.', true);
+            } finally {
+                renderCriticalRecommendations();
+                renderBoardRecommendations();
+            }
+        }
+
+        async function executeAllBoardRecommendations() {
+            const btn = document.getElementById('execute-all-recs-btn');
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch('/api/recommendations/execute-all', { method: 'POST' });
+                if (!res.ok) throw new Error('Error al ejecutar todas las recomendaciones');
+                const data = await res.json();
+                applyRecommendationsUpdate(data);
+                showBoardBanner(
+                    data.executedCount > 0
+                        ? `✅ Se ejecutaron las ${data.executedCount} recomendaciones pendientes del Consejo. Todos los módulos PSAEING v5 están ahora activos.`
+                        : 'Todas las recomendaciones del Consejo ya se encontraban ejecutadas.'
+                );
+            } catch (e) {
+                console.warn('Error executing all recommendations', e);
+                showBoardBanner('Error al ejecutar todas las recomendaciones.', true);
+            } finally {
+                renderCriticalRecommendations();
+                renderBoardRecommendations();
+            }
         }
         
         function renderSAEINGBusinessLines() {
@@ -657,6 +1316,379 @@
             container.innerHTML = html;
         }
         
+        function setupAgentMonitoringControls() {
+            const filterEl = document.getElementById('agent-status-filter');
+            const toggleBtn = document.getElementById('toggle-auto-refresh');
+            const dispatchBtn = document.getElementById('dispatch-cycle-btn');
+            const inspectorSelect = document.getElementById('inspector-agent-select');
+            const recsFilterEl = document.getElementById('board-recs-filter');
+
+            if (filterEl) {
+                filterEl.addEventListener('change', () => renderAgentMonitoringPanel());
+            }
+            if (recsFilterEl) {
+                recsFilterEl.addEventListener('change', () => renderBoardRecommendations());
+            }
+            if (inspectorSelect) {
+                inspectorSelect.addEventListener('change', (e) => {
+                    selectAgent(e.target.value, false);
+                });
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    autoRefreshEnabled = !autoRefreshEnabled;
+                    const icon = document.getElementById('auto-refresh-icon');
+                    const label = document.getElementById('auto-refresh-label');
+                    if (autoRefreshEnabled) {
+                        icon.classList.add('fa-spin');
+                        label.textContent = 'En vivo (3s)';
+                        refreshAgentMonitor();
+                        startAgentPolling();
+                    } else {
+                        icon.classList.remove('fa-spin');
+                        label.textContent = 'Pausado';
+                        if (agentMonitorTimer) clearInterval(agentMonitorTimer);
+                    }
+                });
+            }
+            if (dispatchBtn) {
+                dispatchBtn.addEventListener('click', async () => {
+                    dispatchBtn.disabled = true;
+                    try {
+                        const res = await fetch('/api/agents/execute', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ strategy: 'Optimización operativa en tiempo real PSAEING v5' })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data.agents_snapshot) {
+                                dashboardData.agentsMonitoring = data.agents_snapshot;
+                                renderAgentMonitoringPanel();
+                                renderAgentInspector();
+                                renderReportsCenter();
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Error executing multi-agent cycle', e);
+                    } finally {
+                        dispatchBtn.disabled = false;
+                    }
+                });
+            }
+        }
+
+        function startAgentPolling() {
+            if (agentMonitorTimer) clearInterval(agentMonitorTimer);
+            agentMonitorTimer = setInterval(() => {
+                if (autoRefreshEnabled) {
+                    refreshAgentMonitor();
+                }
+            }, 3000);
+        }
+
+        async function refreshAgentMonitor() {
+            try {
+                const res = await fetch('/api/agents/status');
+                if (res.ok) {
+                    dashboardData.agentsMonitoring = await res.json();
+                    renderAgentMonitoringPanel();
+                    if (document.activeElement?.id !== 'single-agent-task-input') {
+                        renderAgentInspector();
+                    }
+                    renderReportsCenter();
+                }
+            } catch (e) {
+                console.warn('Agent monitor refresh failed', e);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function selectAgent(agentId, scrollToInspector = false) {
+            selectedAgentId = agentId;
+            renderAgentMonitoringPanel();
+            renderAgentInspector();
+            if (scrollToInspector) {
+                document.getElementById('agent-inspector-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function renderAgentMonitoringPanel() {
+            const snapshot = dashboardData.agentsMonitoring;
+            const gridEl = document.getElementById('agent-monitor-grid');
+            if (!snapshot || !Array.isArray(snapshot.agents)) {
+                gridEl.innerHTML = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay telemetría de agentes disponible.</p>';
+                return;
+            }
+
+            if (!selectedAgentId && snapshot.agents.length > 0) {
+                selectedAgentId = snapshot.agents[0].id;
+            }
+
+            const summary = snapshot.summary || {};
+            document.getElementById('monitor-active-count').textContent = summary.activeCount ?? 0;
+            document.getElementById('monitor-working-count').textContent = summary.workingCount ?? 0;
+            document.getElementById('monitor-avg-workload').textContent = (summary.avgWorkloadPercent ?? 0) + '%';
+            document.getElementById('monitor-total-tasks').textContent = summary.totalCompletedTasks ?? 0;
+
+            const totalAgentsEl = document.getElementById('total-agents');
+            if (totalAgentsEl && summary.totalAgents) {
+                totalAgentsEl.textContent = summary.totalAgents;
+            }
+
+            const updatedEl = document.getElementById('agent-monitor-updated');
+            if (updatedEl && snapshot.updatedAt) {
+                const dt = new Date(snapshot.updatedAt);
+                updatedEl.textContent = 'Última actualización: ' + dt.toLocaleTimeString('es-CO');
+            }
+
+            const filterVal = document.getElementById('agent-status-filter')?.value || 'all';
+            const filtered = snapshot.agents.filter((agent) => {
+                if (filterVal === 'all') return true;
+                if (filterVal === 'high-load') return agent.workloadPercent >= 70;
+                return agent.status === filterVal;
+            });
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay agentes que coincidan con el filtro seleccionado.</p>';
+                return;
+            }
+
+            gridEl.innerHTML = filtered.map((agent) => {
+                const statusLabel = agent.status === 'working'
+                    ? 'En Proceso'
+                    : agent.status === 'idle'
+                        ? 'En Espera'
+                        : 'Activo';
+                const pillClass = agent.status === 'working'
+                    ? 'pill-working'
+                    : agent.status === 'idle'
+                        ? 'pill-idle'
+                        : 'pill-active';
+                const loadColor = agent.workloadPercent >= 80
+                    ? 'var(--error)'
+                    : agent.workloadPercent >= 60
+                        ? 'var(--warning)'
+                        : 'var(--success)';
+                const isSelected = agent.id === selectedAgentId;
+                const execs = Array.isArray(agent.executions) ? agent.executions.slice(0, 2) : [];
+                const reports = Array.isArray(agent.reports) ? agent.reports : [];
+                const firstReportTitle = reports[0]?.title || 'Informe operativo';
+
+                return `
+                    <div class="agent-card status-${escapeHtml(agent.status)} ${isSelected ? 'selected' : ''}" onclick="selectAgent('${escapeHtml(agent.id)}', true)">
+                        <div class="agent-card-header">
+                            <div class="agent-name">${escapeHtml(agent.name)}</div>
+                            <span class="agent-status-pill ${pillClass}">${statusLabel}</span>
+                        </div>
+                        <div class="agent-dept">${escapeHtml(agent.department.toUpperCase())} · ${escapeHtml(agent.specialization)}</div>
+                        <div class="workload-row">
+                            <span>Carga Operativa</span>
+                            <span style="color: ${loadColor};">${Number(agent.workloadPercent) || 0}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Number(agent.workloadPercent) || 0}%; background: ${loadColor};"></div>
+                        </div>
+                        <div class="agent-exec-preview">
+                            <div class="agent-exec-preview-title">Qué está ejecutando</div>
+                            ${execs.length
+                                ? execs.map((ex) => `<div class="agent-exec-item" title="${escapeHtml(ex.output)}">• ${escapeHtml(ex.action)}</div>`).join('')
+                                : `<div class="agent-exec-item">• ${escapeHtml(agent.lastActivity)}</div>`
+                            }
+                        </div>
+                        <div class="agent-report-row">
+                            <span class="agent-report-chip" title="${escapeHtml(firstReportTitle)}">📄 ${reports.length} informe: ${escapeHtml(firstReportTitle)}</span>
+                            <button type="button" class="btn-card-inspect" onclick="event.stopPropagation(); selectAgent('${escapeHtml(agent.id)}', true)">Ver</button>
+                        </div>
+                        <div class="agent-stats-row">
+                            <span>Activas: <strong>${Number(agent.activeTasks) || 0}</strong></span>
+                            <span>Completadas: <strong>${Number(agent.completedTasks) || 0}</strong></span>
+                            <span>Latencia: <strong>${Number(agent.latencyMs) || 0}ms</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAgentInspector() {
+            const snapshot = dashboardData.agentsMonitoring;
+            const selectEl = document.getElementById('inspector-agent-select');
+            const container = document.getElementById('agent-inspector-content');
+            if (!snapshot || !Array.isArray(snapshot.agents) || snapshot.agents.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-light); font-style: italic; padding: 1rem;">No hay agentes disponibles para inspeccionar.</p>';
+                return;
+            }
+
+            if (!selectedAgentId) {
+                selectedAgentId = snapshot.agents[0].id;
+            }
+
+            if (selectEl) {
+                selectEl.innerHTML = snapshot.agents
+                    .map((a) => `<option value="${escapeHtml(a.id)}" ${a.id === selectedAgentId ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(a.department)})</option>`)
+                    .join('');
+            }
+
+            const agent = snapshot.agents.find((a) => a.id === selectedAgentId) || snapshot.agents[0];
+            const executions = Array.isArray(agent.executions) ? agent.executions : [];
+            const reports = Array.isArray(agent.reports) ? agent.reports : [];
+
+            document.getElementById('inspector-subtitle').textContent =
+                `${agent.name} · Departamento: ${agent.department.toUpperCase()} · ${agent.specialization}`;
+
+            const currentTaskDraft = document.getElementById('single-agent-task-input')?.value || '';
+
+            container.innerHTML = `
+                <div class="inspector-grid">
+                    <div class="inspector-box">
+                        <h4>
+                            <span>⚡ Qué ejecuta este agente (${executions.length})</span>
+                            <span class="badge badge-medium">${Number(agent.workloadPercent) || 0}% carga</span>
+                        </h4>
+                        <div class="task-dispatch-bar">
+                            <input type="text" id="single-agent-task-input" class="task-input" value="${escapeHtml(currentTaskDraft)}" placeholder="Escribe una tarea para ejecutar en ${escapeHtml(agent.name)}..." />
+                            <button type="button" class="btn-monitor" id="run-single-agent-btn" onclick="executeTaskOnSelectedAgent()">
+                                <i class="fas fa-play"></i>
+                                <span>Ejecutar</span>
+                            </button>
+                        </div>
+                        <div style="max-height: 360px; overflow-y: auto;">
+                            ${executions.length ? executions.map((ex) => `
+                                <div class="exec-timeline-item">
+                                    <div class="exec-timeline-head">
+                                        <span>${escapeHtml(ex.action || ex.task)}</span>
+                                        <span class="badge badge-medium">${escapeHtml(ex.status || 'completed')}</span>
+                                    </div>
+                                    <div class="exec-timeline-output">${escapeHtml(ex.output)}</div>
+                                    <div class="exec-timeline-time">${ex.timestamp ? new Date(ex.timestamp).toLocaleTimeString('es-CO') : ''} · ID: ${escapeHtml(ex.id)}</div>
+                                </div>
+                            `).join('') : '<p style="color: var(--text-light); font-style: italic;">Sin ejecuciones registradas.</p>'}
+                        </div>
+                    </div>
+
+                    <div class="inspector-box">
+                        <h4>
+                            <span>📄 Informes que genera este agente (${reports.length})</span>
+                            <span class="badge badge-low">Actualizado</span>
+                        </h4>
+                        <div style="max-height: 410px; overflow-y: auto;">
+                            ${reports.length ? reports.map((rep, idx) => `
+                                <div class="report-card">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+                                        <div>
+                                            <div style="font-weight: 700; color: var(--primary); font-size: 0.92rem;">${escapeHtml(rep.title)}</div>
+                                            <div style="font-size: 0.72rem; color: var(--text-light);">${escapeHtml(rep.reportId)} · ${escapeHtml(rep.type)}</div>
+                                        </div>
+                                        <button type="button" class="btn-monitor btn-monitor-secondary" style="padding: 0.25rem 0.55rem; font-size: 0.72rem;" onclick="downloadAgentReport('${escapeHtml(agent.id)}', ${idx})">
+                                            <i class="fas fa-download"></i> .txt
+                                        </button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--text-dark);">${escapeHtml(rep.summary)}</p>
+                                    <div class="report-metrics-grid">
+                                        ${Object.entries(rep.metrics || {}).map(([k, v]) => `
+                                            <div class="report-metric-pill">
+                                                <div class="report-metric-label">${escapeHtml(k)}</div>
+                                                <div class="report-metric-val">${escapeHtml(v)}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    ${(rep.recommendations && rep.recommendations.length) ? `
+                                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--secondary); margin-top: 0.4rem;">Hallazgos y acciones:</div>
+                                        <ul style="padding-left: 1.1rem; font-size: 0.76rem; color: var(--text-dark); margin-top: 0.2rem;">
+                                            ${rep.recommendations.map((rec) => `<li>${escapeHtml(rec)}</li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    <pre class="report-pre">${escapeHtml(rep.textReport || '')}</pre>
+                                </div>
+                            `).join('') : '<p style="color: var(--text-light); font-style: italic;">No hay informes generados aún.</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function executeTaskOnSelectedAgent() {
+            if (!selectedAgentId) return;
+            const inputEl = document.getElementById('single-agent-task-input');
+            const btnEl = document.getElementById('run-single-agent-btn');
+            const task = inputEl?.value.trim() || 'Auditoría y optimización operativa inmediata';
+            if (btnEl) btnEl.disabled = true;
+            try {
+                const res = await fetch(`/api/agents/${encodeURIComponent(selectedAgentId)}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.snapshot) {
+                        dashboardData.agentsMonitoring = data.snapshot;
+                        if (inputEl) inputEl.value = '';
+                        renderAgentMonitoringPanel();
+                        renderAgentInspector();
+                        renderReportsCenter();
+                    }
+                }
+            } catch (e) {
+                console.warn('Error executing task on agent', e);
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        function downloadAgentReport(agentId, reportIndex) {
+            const agent = dashboardData.agentsMonitoring?.agents?.find((a) => a.id === agentId);
+            const rep = agent?.reports?.[reportIndex];
+            if (!rep) return;
+            const content = `${rep.title}\n${'='.repeat(60)}\nAgente: ${agent.name}\nFecha: ${rep.generatedAt}\n\nResumen:\n${rep.summary}\n\n${rep.textReport || ''}`;
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(rep.reportId || 'informe').toLowerCase()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderReportsCenter() {
+            const snapshot = dashboardData.agentsMonitoring;
+            const tbody = document.querySelector('#reports-table tbody');
+            const badge = document.getElementById('reports-total-badge');
+            if (!snapshot || !Array.isArray(snapshot.agents) || !tbody) return;
+
+            const rows = [];
+            for (const agent of snapshot.agents) {
+                for (const rep of agent.reports || []) {
+                    rows.push({ agent, rep });
+                }
+            }
+
+            if (badge) badge.textContent = `${rows.length} informes generados`;
+
+            tbody.innerHTML = rows.map(({ agent, rep }) => `
+                <tr>
+                    <td><strong>${escapeHtml(rep.reportId)}</strong></td>
+                    <td>${escapeHtml(agent.name)}</td>
+                    <td>${escapeHtml(rep.title)}</td>
+                    <td>${escapeHtml(rep.type)}</td>
+                    <td><span class="status status-active">${escapeHtml(rep.status)}</span></td>
+                    <td>
+                        <button type="button" class="btn-card-inspect" onclick="selectAgent('${escapeHtml(agent.id)}', true)">Ver Informe</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="color: var(--text-light);">No hay informes generados</td></tr>';
+        }
+
         function updateSystemStatus() {
             const statusEl = document.getElementById('system-status');
             // Simulate system health check

@@ -25,7 +25,66 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.get('/api/dashboard', (_req, res) => {
-  res.json(dashboardPayload);
+  const boardRecs = mainAgent.getBoardRecommendations();
+  const psaeingModules = mainAgent.getPsaeingAgent()?.getDashboardModules() || dashboardPayload.psaeingModules;
+  res.json({
+    ...dashboardPayload,
+    psaeingModules,
+    boardRecommendations: boardRecs,
+    criticalRecommendations: boardRecs.criticalRecommendations,
+    highRecommendations: boardRecs.highRecommendations,
+    agentsMonitoring: mainAgent.getAgentsMonitoringSnapshot(),
+    sustainabilityReport: mainAgent.getCompanySustainabilityReport()
+  });
+});
+
+app.get('/api/recommendations', (_req, res) => {
+  res.json(mainAgent.getBoardRecommendations());
+});
+
+app.post('/api/recommendations/execute-critical', (_req, res) => {
+  const result = mainAgent.executeCriticalBoardRecommendations();
+  res.json(result);
+});
+
+app.post('/api/recommendations/execute-all', (_req, res) => {
+  const result = mainAgent.executeAllBoardRecommendations();
+  res.json(result);
+});
+
+app.post('/api/recommendations/:id/execute', (req, res) => {
+  const result = mainAgent.executeBoardRecommendation(req.params.id);
+  if (!result) {
+    return res.status(404).json({ error: 'Recomendación no encontrada' });
+  }
+  return res.json(result);
+});
+
+app.get('/api/agents/status', (_req, res) => {
+  mainAgent.tickAgentWorkloads();
+  res.json(mainAgent.getAgentsMonitoringSnapshot());
+});
+
+app.get('/api/agents/:id/details', (req, res) => {
+  const snapshot = mainAgent.getAgentsMonitoringSnapshot();
+  const agent = snapshot.agents.find((a) => a.id === req.params.id);
+  if (!agent) {
+    return res.status(404).json({ error: 'Agente no encontrado' });
+  }
+  return res.json(agent);
+});
+
+app.post('/api/agents/:id/execute', (req, res) => {
+  const task = req.body?.task || 'Ejecución operativa bajo demanda';
+  const result = mainAgent.executeAgentTask(req.params.id, task);
+  if (!result) {
+    return res.status(404).json({ error: 'Agente no encontrado' });
+  }
+  return res.json(result);
+});
+
+app.get('/api/reports', (_req, res) => {
+  res.json(mainAgent.getAllAgentReports());
 });
 
 app.get('/api/sustainability-report', (_req, res) => {
@@ -55,7 +114,11 @@ app.get('/api/optimization', (_req, res) => {
 app.post('/api/agents/execute', (req, res) => {
   const strategy = req.body?.strategy || 'Optimización operativa integral PSAEING v5';
   const result = mainAgent.administerCompany(strategy);
-  res.json(result);
+  mainAgent.tickAgentWorkloads();
+  res.json({
+    ...result,
+    agents_snapshot: mainAgent.getAgentsMonitoringSnapshot()
+  });
 });
 
 app.get('/', (_req, res) => {
